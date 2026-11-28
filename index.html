@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Milliy Sertifikat Mobile — Jovliyev Azizbek</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #162032;
+    --border: #28354d;
+    --primary: #3b82f6;
+    --accent: #10b981;
+    --danger: #ef4444;
+    --warn: #f59e0b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+
+  header {
+    background: var(--card);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge { background: linear-gradient(135deg, #3b82f6, #10b981); padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    display: flex;
+    z-index: 60;
+  }
+  .nav-item {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--muted);
+    padding: 10px 2px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+  .nav-item.active { color: var(--primary); }
+
+  main { padding: 14px; max-width: 640px; margin: 0 auto; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .hero-card {
+    background: linear-gradient(160deg, #162032 0%, #0f172a 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 18px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.16);
+    color: var(--primary);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .hero-card h1 { font-size: 22px; margin-bottom: 8px; line-height: 1.3; }
+  .hero-card p { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+
+  .feature-list {
+    text-align: left;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+
+  .author-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .author-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .author-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .author-name { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .author-phone {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    margin-bottom: 12px;
+  }
+  .author-actions { display: flex; gap: 8px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+
+  .btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-accent { background: var(--accent); }
+  .btn-warn { background: var(--warn); color: #0b1120; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+  .sticky-bar {
+    position: sticky;
+    top: 48px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    z-index: 40;
+  }
+  .top-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .timer { color: var(--warn); font-family: monospace; font-size: 15px; font-weight: 700; }
+
+  .prog-wrap { background: var(--bg); height: 6px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); width: 0%; transition: width 0.25s; }
+
+  .block-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .block-pill {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .block-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .block-pill.done { border-color: var(--accent); color: var(--accent); }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .q-tag { font-size: 11px; color: var(--accent); margin-bottom: 4px; font-weight: 600; }
+  .q-title { font-size: 15px; font-weight: 600; line-height: 1.45; margin-bottom: 12px; }
+
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px;
+    border-radius: 9px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .opt-btn.selected { background: rgba(59,130,246,0.25); border-color: var(--primary); font-weight: 600; }
+
+  .text-answer {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+  }
+  .text-answer:focus { border-color: var(--accent); }
+
+  .nav-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .nav-row { display: flex; gap: 10px; }
+
+  .percent-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 6px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 12px auto;
+    background: rgba(16, 185, 129, 0.1);
+  }
+  .percent-circle b { font-size: 30px; color: #fff; }
+  .percent-circle span { font-size: 12px; color: var(--accent); font-weight: 600; }
+
+  .stats-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .mini-stat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .mini-stat small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .mini-stat b { font-size: 16px; color: var(--text); }
+
+  .grade-box {
+    font-size: 36px; font-weight: 800;
+    background: linear-gradient(135deg, #3b82f6, #10b981);
+    display: inline-block; padding: 12px 30px; border-radius: 14px; margin: 10px 0;
+  }
+  .rev-item { background: var(--bg); border-left: 4px solid var(--danger); padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 13px; }
+  .rev-item.ok { border-left-color: var(--accent); }
+
+  .chat-box { height: 350px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--bg); border-radius: 10px; margin-bottom: 10px; }
+  .msg { padding: 10px 12px; border-radius: 10px; font-size: 13.5px; max-width: 88%; line-height: 1.45; }
+  .msg.bot { background: var(--card); border: 1px solid var(--border); align-self: flex-start; }
+  .msg.user { background: var(--primary); align-self: flex-end; }
+  .chat-chips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 8px; padding-bottom: 4px; }
+  .chip-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 5px 10px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+  .chat-row { display: flex; gap: 8px; }
+  .chat-row input { flex: 1; background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 8px; font-size: 14px; }
+
+  .link-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .link-box label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .link-input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+  }
+  .link-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .status-note { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 16px; }
+
+  .site-footer {
+    max-width: 640px;
+    margin: 8px auto 0;
+    padding: 12px 14px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  .site-footer b { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <div><span class="badge">MS PRO</span> <b>Milliy Sertifikat</b></div>
+  <span id="header-progress" style="font-size:12px; color:var(--accent); font-weight:600;">Tayyor</span>
+</header>
+
+<main>
+  <!-- 0. KIRISH EKRANI -->
+  <section id="sec-home" class="section active">
+    <div class="hero-card">
+      <div class="hero-tag">MILLIY SERTIFIKAT TAYYORLOV TIZIMI</div>
+      <h1>Imtihonga bosqichma-bosqich, aniq foizlar bilan tayyorlaning</h1>
+      <p>Har bir fan bo‘yicha 100 ta savol 10 talik bloklarga bo‘lingan. 10 ta savolni yechganingizdan so‘ng darhol necha % to‘g‘ri ishlaganingizni ko‘rasiz.</p>
+
+      <div class="feature-list">
+        <div>✅ <b>4 ta asosiy fan:</b> Matematika, Ona tili, Tarix, Ingliz tili</div>
+        <div>📊 <b>10 talik blok natijasi:</b> Har 10 savoldan keyin % hisobi va tahlil</div>
+        <div>🤖 <b>Aqlli Ustoz Bot:</b> Bazadagi barcha 400 ta savolga javob va yechim beradi</div>
+        <div>🔗 <b>Link bo‘limi:</b> Havolani nusxalash, saqlash va ulashish</div>
+      </div>
+
+      <button class="btn btn-accent" onclick="goToSubjectsFromHome()">Testlarni boshlash ➡️</button>
+    </div>
+
+    <div class="author-card">
+      <div class="author-top">
+        <span style="font-size:12px; color:var(--muted); font-weight:600;">LOYIHA MUALLIFI VA ALOQA</span>
+        <span class="author-tag">RASMIY</span>
+      </div>
+      <div class="author-name">Jovliyev Azizbek</div>
+      <a class="author-phone" href="tel:+998776687708">📞 +998776687708</a>
+      <div class="author-actions">
+        <a class="btn btn-outline" href="tel:+998776687708">Qo‘ng‘iroq qilish</a>
+        <button class="btn" onclick="copyPhoneNumber()">📋 Raqamni nusxalash</button>
+      </div>
+      <div class="status-note" id="author-status"></div>
+    </div>
+  </section>
+
+  <!-- 1. FANLAR VA TEST -->
+  <section id="sec-test" class="section">
+    <div id="subject-list">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="font-size:18px;">Fanni tanlang</h2>
+        <button onclick="openTabById('sec-home')" style="background:none; border:1px solid var(--border); color:var(--muted); padding:5px 10px; border-radius:8px; font-size:12px;">🏠 Bosh sahifa</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">Har 10 ta savolni yechganingizda necha foiz (%) to‘g‘ri ishlaganingiz aniq ko‘rsatiladi.</p>
+
+      <div class="card">
+        <h3>📐 Matematika (100 savol)</h3>
+        <p>10 talik bloklar. Har blok yakunida foiz (%) natijasi chiqadi.</p>
+        <button class="btn" onclick="startQuiz('matematika')">Boshlash</button>
+      </div>
+      <div class="card">
+        <h3>📖 Ona tili va adabiyot (100 savol)</h3>
+        <p>Imlo, grammatika, adabiyot va yozma savollar.</p>
+        <button class="btn" onclick="startQuiz('onatili')">Boshlash</button>
+      </div>
+      <div class="card">
+        <h3>🏛️ O‘zbekiston tarixi (100 savol)</h3>
+        <p>Sanalar, sulolalar, tarixiy shaxslar va ochiq savollar.</p>
+        <button class="btn" onclick="startQuiz('tarix')">Boshlash</button>
+      </div>
+      <div class="card">
+        <h3>🇬🇧 Ingliz tili (100 savol)</h3>
+        <p>Grammar, Vocabulary va open cloze savollar.</p>
+        <button class="btn" onclick="startQuiz('ingliz')">Boshlash</button>
+      </div>
+    </div>
+
+    <!-- Test jarayoni -->
+    <div id="quiz-box" style="display:none;">
+      <div class="sticky-bar">
+        <div class="top-info">
+          <div>
+            <b id="q-subj" style="font-size:14px;">Matematika</b>
+            <div id="q-range" style="font-size:12px; color:var(--accent);">1–10-savollar (1-blok)</div>
+          </div>
+          <div class="timer" id="timer">120:00</div>
+        </div>
+        <div class="prog-wrap"><div class="prog-fill" id="prog-fill"></div></div>
+        <div class="block-strip" id="block-strip"></div>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <div class="nav-btns">
+        <button class="btn btn-accent" id="btn-block-result" onclick="showBlockResult()">📊 Natijani ko‘rish (necha % yechildi)</button>
+        <div class="nav-row">
+          <button class="btn btn-outline" id="btn-prev" onclick="changePage(-1)">⬅️ Oldingi 10</button>
+          <button class="btn" id="btn-next" onclick="changePage(1)">Keyingi 10 ➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 TALIK BLOK FOIZ NATIJASI -->
+    <div id="block-result-box" style="display:none;">
+      <div class="card" style="text-align:center;">
+        <div id="br-title" style="font-size:13px; color:var(--accent); font-weight:700;">1-BLOK NATIJASI (1–10-SAVOLLAR)</div>
+        
+        <div class="percent-circle">
+          <b id="br-percent">80%</b>
+          <span id="br-count">8 / 10 to‘g‘ri</span>
+        </div>
+
+        <p id="br-comment" style="color:var(--text); font-weight:600; margin-bottom:4px;"></p>
+
+        <div class="stats-grid-2">
+          <div class="mini-stat">
+            <small>Shu 10 talik blok natijasi</small>
+            <b id="br-block-pct">80%</b>
+          </div>
+          <div class="mini-stat">
+            <small>Umumiy 100 savoldan to‘g‘ri</small>
+            <b id="br-total-pct">8% (8/100)</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🔍 Shu 10 ta savol tahlili</h3>
+        <div id="br-review"></div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="backToCurrentBlock()">✏️ Javoblarni qayta ko‘rish</button>
+        <button class="btn" id="br-next-btn" onclick="continueAfterBlock()">Keyingi 10 ta savolga o‘tish ➡️</button>
+        <button class="btn btn-warn" onclick="finishQuiz()">🏆 Umumiy yakuniy natijani ko‘rish</button>
+      </div>
+    </div>
+
+    <!-- Yakuniy Natija -->
+    <div id="result-box" style="display:none;">
+      <div class="card" style="text-align:center;">
+        <h3>Umumiy 100 Savollik Natija</h3>
+        <div class="grade-box" id="res-grade">A+</div>
+        <div id="res-score" style="font-weight:700; margin-bottom:6px;"></div>
+        <p id="res-msg" style="color:var(--accent);"></p>
+        <button class="btn" onclick="backToSubjects()">Fanlarga qaytish</button>
+      </div>
+      <div class="card">
+        <h3>🔍 Barcha xatolar tahlili</h3>
+        <div id="review-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. USTOZ BOT -->
+  <section id="sec-bot" class="section">
+    <div class="card">
+      <h3>🤖 Aqlli Ustoz Boti (400 ta savol bazasi)</h3>
+      <p>Savol matnini, fan va savol raqamini (masalan: <b>Matematika 15</b>) yoki qoidalarni yozing.</p>
+      <div class="chat-box" id="chat-box">
+        <div class="msg bot">Assalomu alaykum! Men ilova ichidagi <b>barcha 400 ta savol</b> (Matematika, Ona tili, Tarix, Ingliz tili) bo‘yicha aniq javob va yechim bera olaman.<br><br>Masalan yozib ko‘ring:<br>• <i>"Matematika 12"</i> yoki <i>"Tarix 15"</i><br>• <i>"Xamsa"</i> yoki <i>"devonbegi"</i><br>• <i>"Darajalar qanday?"</i></div>
+      </div>
+      <div class="chat-chips">
+        <button class="chip-btn" onclick="quickAsk('Matematika 1')">📐 Matematika 1</button>
+        <button class="chip-btn" onclick="quickAsk('Ona tili 12')">📖 Ona tili 12</button>
+        <button class="chip-btn" onclick="quickAsk('Tarix 11')">🏛️ Tarix 11</button>
+        <button class="chip-btn" onclick="quickAsk('Ingliz tili 14')">🇬🇧 Ingliz tili 14</button>
+        <button class="chip-btn" onclick="quickAsk('Darajalar va ballar')">🏆 Darajalar</button>
+      </div>
+      <div class="chat-row">
+        <input type="text" id="bot-in" placeholder="Savol matni yoki 'Matematika 12'..." onkeypress="if(event.key==='Enter') sendMsg()">
+        <button class="btn" style="width:auto; padding:10px 16px;" onclick="sendMsg()">So‘rash</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LINK BO'LIMI -->
+  <section id="sec-link" class="section">
+    <div class="card">
+      <h3>🔗 Ilova Havolasi (Link)</h3>
+      <p>Hozirgi ochiq manzil yoki onlayn hosting havolangizni shu yerda saqlab, boshqalarga ulashing.</p>
+
+      <div class="link-box">
+        <label>Joriy brauzer havolasi</label>
+        <input type="text" id="current-link-input" class="link-input" readonly>
+      </div>
+
+      <div class="link-box">
+        <label>Maxsus havola (masalan: GitHub Pages / Netlify / Telegram link)</label>
+        <input type="text" id="custom-link-input" class="link-input" placeholder="https://...">
+        <div class="link-actions">
+          <button class="btn btn-accent" onclick="saveCustomLink()">💾 Saqlash</button>
+          <button class="btn" onclick="copyActiveLink()">📋 Nusxalash</button>
+        </div>
+        <div class="link-actions">
+          <button class="btn btn-outline" onclick="openActiveLink()">🌐 Havolani ochish</button>
+        </div>
+        <div class="status-note" id="link-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. NATIJALARIM -->
+  <section id="sec-stats" class="section">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>📊 Natijalar tarixi</h3>
+        <button onclick="clearHistory()" style="background:none; border:1px solid var(--border); color:var(--muted); padding:4px 8px; border-radius:6px; font-size:12px;">Tozalash</button>
+      </div>
+      <div id="history-list"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    Muallif: <b>Jovliyev Azizbek</b> • Tel: <b>+998776687708</b>
+  </footer>
+</main>
+
+<div class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="openTabById('sec-home', this)">🏠<span>Asosiy</span></button>
+  <button class="nav-item" id="nav-test" onclick="openTabById('sec-test', this)">📚<span>Testlar</span></button>
+  <button class="nav-item" id="nav-bot" onclick="openTabById('sec-bot', this)">🤖<span>Bot</span></button>
+  <button class="nav-item" id="nav-link" onclick="openTabById('sec-link', this)">🔗<span>Link</span></button>
+  <button class="nav-item" id="nav-stats" onclick="openTabById('sec-stats', this)">📊<span>Tarix</span></button>
+</div>
+
+<script>
+const AUTHOR_NAME = "Jovliyev Azizbek";
+const AUTHOR_PHONE = "+998776687708";
+
+function copyPhoneNumber() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(AUTHOR_PHONE).then(() => {
+      document.getElementById('author-status').innerText = `📋 Raqam nusxalandi: ${AUTHOR_PHONE}`;
+    }).catch(() => fallbackPhoneCopy());
+  } else {
+    fallbackPhoneCopy();
+  }
+}
+
+function fallbackPhoneCopy() {
+  const temp = document.createElement('input');
+  temp.value = AUTHOR_PHONE;
+  document.body.appendChild(temp);
+  temp.select();
+  document.execCommand('copy');
+  document.body.removeChild(temp);
+  document.getElementById('author-status').innerText = `📋 Raqam nusxalandi: ${AUTHOR_PHONE}`;
+}
+
+const templates = {
+  matematika: [
+    { type: "mcq", topic: "Logarifm", q: "log₂(x - 1) + log₂(x + 1) = 3 tenglamaning ildizini toping.", opts: ["3", "-3", "4", "2"], ans: 0, exp: "log₂((x-1)(x+1)) = 3 => x² - 1 = 8 => x² = 9. Aniqlanish sohasiga ko‘ra x > 1 bo‘lgani uchun x = 3." },
+    { type: "mcq", topic: "Progressiya", q: "a₁ = 4, d = 3 bo‘lsa, arifmetik progressiyaning dastlabki 10 ta hadi yig‘indisini toping.", opts: ["165", "175", "185", "155"], ans: 1, exp: "S₁₀ = (2a₁ + 9d)/2 * 10 = (8 + 27)/2 * 10 = 175." },
+    { type: "mcq", topic: "Geometriya", q: "Katetlari 6 sm va 8 sm bo‘lgan to‘g‘ri burchakli uchburchakka tashqi chizilgan aylana radiusini toping.", opts: ["4", "5", "6", "10"], ans: 1, exp: "Gipotenuza c = √(6² + 8²) = 10 sm. Tashqi aylana radiusi R = c/2 = 5 sm." },
+    { type: "mcq", topic: "Trigonometriya", q: "cos(60°) + sin(30°) qiymatini toping.", opts: ["0", "0.5", "1", "2"], ans: 2, exp: "cos(60°) = 0.5 va sin(30°) = 0.5. Yig‘indisi 0.5 + 0.5 = 1." },
+    { type: "text", topic: "Yozma masala", q: "2ˣ⁺¹ + 2ˣ = 24 tenglamaning ildizini yozing (faqat son):", ans: "3", exp: "2ˣ(2 + 1) = 24 => 3 * 2ˣ = 24 => 2ˣ = 8 => x = 3." },
+    { type: "mcq", topic: "Limit", q: "lim(x→2) (x² - 4)/(x - 2) ni hisoblang.", opts: ["0", "2", "4", "8"], ans: 2, exp: "(x - 2)(x + 2)/(x - 2) = x + 2. x = 2 qo‘ysak: 2 + 2 = 4." },
+    { type: "mcq", topic: "Integral", q: "∫₀² 3x² dx aniq integralni hisoblang.", opts: ["6", "8", "12", "4"], ans: 1, exp: "3x² ning boshlang‘ich funksiyasi x³. x³ |₀² = 2³ - 0³ = 8." },
+    { type: "mcq", topic: "Algebra", q: "a + b = 7 va ab = 10 bo‘lsa, a² + b² ni toping.", opts: ["29", "49", "39", "19"], ans: 0, exp: "a² + b² = (a + b)² - 2ab = 7² - 2*10 = 49 - 20 = 29." },
+    { type: "mcq", topic: "Stereometriya", q: "Qirrasi 4 sm bo‘lgan kubning to‘la sirti yuzini toping.", opts: ["64", "96", "48", "32"], ans: 1, exp: "Kubning 6 ta yog‘i bor: S = 6 * a² = 6 * 4² = 96 sm²." },
+    { type: "text", topic: "Yozma masala", q: "5! / 3! ifodaning qiymatini yozing:", ans: "20", exp: "5! / 3! = (5 * 4 * 3!) / 3! = 5 * 4 = 20." }
+  ],
+  onatili: [
+    { type: "mcq", topic: "Imlo", q: "Qaysi qatordagi barcha so‘zlar to‘g‘ri yozilgan?", opts: ["tatbiq, tadqiqot, maqsad", "tadbiq, tatqiqot, maqsad", "tatbiq, tatqiqot, maxsad", "tadbiq, tadqiqot, maqsad"], ans: 0, exp: "'Tatbiq' (amalga oshirish) va 'tadqiqot' (izlanish) imlo lug‘atiga ko‘ra aynan shunday yoziladi." },
+    { type: "mcq", topic: "Adabiyot", q: "«Xamsa»ning birinchi dostoni qaysi?", opts: ["Farhod va Shirin", "Hayrat ul-abror", "Layli va Majnun", "Sab'ai sayyor"], ans: 1, exp: "Alisher Navoiy «Xamsa»sining birinchi dostoni «Hayrat ul-abror» (Yaxshi kishilarning hayratlanishi)." },
+    { type: "mcq", topic: "Sintaksis", q: "Gapning bosh bo‘laklari qaysilar?", opts: ["Ega va kesim", "Aniqlovchi va hol", "To‘ldiruvchi va kesim", "Ega va hol"], ans: 0, exp: "Gapning grammatik asosini tashkil etuvchi bosh bo‘laklar — ega va kesim." },
+    { type: "mcq", topic: "Badiiy san'at", q: "Qarama-qarshi ma'noli so‘zlarni yonma-yon qo‘llash san'ati:", opts: ["Tashbeh", "Tazod", "Talmeh", "Mubolag‘a"], ans: 1, exp: "Tazod — badiiy asarda zid ma'noli (antonim) so‘zlarni yonma-yon keltirish san'ati." },
+    { type: "text", topic: "Yozma savol", q: "O‘zbek tilida nechta unli tovush bor? (raqam bilan yozing):", ans: "6", exp: "Adabiy o‘zbek tilida 6 ta unli tovush mavjud: a, o, i, u, o‘, e." },
+    { type: "mcq", topic: "Adabiyot", q: "«Kecha va kunduz» romanining muallifi kim?", opts: ["Abdulla Qodiriy", "Cho‘lpon", "Oybek", "G‘afur G‘ulom"], ans: 1, exp: "«Kecha va kunduz» romanini Abdulhamid Sulaymon o‘g‘li Cho‘lpon yozgan." },
+    { type: "mcq", topic: "Leksika", q: "Sinonim so‘zlar qatorini toping.", opts: ["katta - kichik", "osmon - samo - falak", "oq - qora", "yozdi - o‘qidi"], ans: 1, exp: "Osmon, samo, falak — shakli har xil, ma'nosi bir xil sinonim so‘zlar." },
+    { type: "mcq", topic: "Adabiyot", q: "«Mehrobdan chayon» romanining bosh qahramonlari kimlar?", opts: ["Otabek va Kumush", "Anvar va Ra'no", "Yo‘lchi va Gulnor", "Sultonali va Zaynab"], ans: 1, exp: "Abdulla Qodiriyning «Mehrobdan chayon» romani bosh qahramonlari — Anvar va Ra'no." },
+    { type: "mcq", topic: "Morfologiya", q: "Sifat darajalari nechta?", opts: ["2 ta", "3 ta", "4 ta", "5 ta"], ans: 2, exp: "Sifatning 4 ta darajasi bor: oddiy, qiyosiy, orttirma va ozaytirma." },
+    { type: "text", topic: "Yozma savol", q: "«Shum bola» qissasining muallifi familiyasini yozing:", ans: "G'ulom", exp: "Mashhur «Shum bola» qissasi muallifi — G‘afur G‘ulom." }
+  ],
+  tarix: [
+    { type: "mcq", topic: "Amir Temur", q: "Amir Temur davlatida devonbegi qanday vazifani bajargan?", opts: ["Bosh vazir va moliya rahbari", "Qo‘shin qo‘mondoni", "Bosh qozi", "Elchi"], ans: 0, exp: "Devonbegi ijroiya hokimiyat rahbari, moliya va soliq ishlari boshqaruvchisi bo‘lgan." },
+    { type: "mcq", topic: "Mustaqillik", q: "O‘zbekiston BMTga qachon a'zo bo‘lgan?", opts: ["1991-yil 31-avgust", "1992-yil 2-mart", "1992-yil 8-dekabr", "1993-yil 15-noyabr"], ans: 1, exp: "O‘zbekiston 1992-yil 2-mart kuni Birlashgan Millatlar Tashkilotiga a'zo bo‘lgan." },
+    { type: "mcq", topic: "Temuriylar", q: "Mirzo Ulug‘bek rasadxonasi qachon qurilgan?", opts: ["1409–1411", "1424–1428", "1437–1440", "1447–1449"], ans: 1, exp: "Samarqanddagi Ulug‘bek rasadxonasi 1424–1428-yillarda bunyod etilgan." },
+    { type: "mcq", topic: "Qadimgi davr", q: "«Avesto» kitobining vatani qaysi hudud hisoblanadi?", opts: ["Farg‘ona", "Xorazm", "Choch", "Ustrushona"], ans: 1, exp: "Tarixiy manbalarga ko‘ra, «Avesto»ning ilk qismlari Xorazm vohasida yaratilgan." },
+    { type: "text", topic: "Yozma savol", q: "O‘zbekiston Konstitutsiyasi qaysi yili qabul qilingan? (masalan: 1992):", ans: "1992", exp: "O‘zbekiston Respublikasi Konstitutsiyasi 1992-yil 8-dekabrda qabul qilingan." },
+    { type: "mcq", topic: "Xiva xonligi", q: "Xiva xonligida Qo‘ng‘irotlar sulolasiga kim asos solgan?", opts: ["Muhammad Amin inoq", "Eltuzarxon", "Muhammad Rahimxon I", "Feruz"], ans: 0, exp: "1770-yilda Muhammad Amin inoq Xiva xonligida Qo‘ng‘irotlar sulolasiga asos solgan." },
+    { type: "mcq", topic: "Qo‘qon xonligi", q: "Qo‘qon xonligiga kim asos solgan?", opts: ["Shohruxbiy", "Olimxon", "Umarxon", "Xudoyorxon"], ans: 0, exp: "1709-yilda minglar urug‘i vakili Shohruxbiy Qo‘qon xonligiga asos solgan." },
+    { type: "mcq", topic: "Jadidchilik", q: "Jadidchilik harakatining asoschisi kim?", opts: ["Behbudiy", "Ismoil Gasprinskiy", "Munavvarqori", "Avloniy"], ans: 1, exp: "XIX asr oxirida Ismoil Gasprinskiy jadidchilik harakatiga asos solgan." },
+    { type: "mcq", topic: "Somoniylar", q: "Somoniylar davlatining poytaxti qaysi shahar bo‘lgan?", opts: ["Samarqand", "Buxoro", "Marv", "Nishopur"], ans: 1, exp: "Somoniylar davlatining poytaxti Buxoro shahri bo‘lgan." },
+    { type: "text", topic: "Yozma savol", q: "Milliy valyutamiz so‘m qaysi yili muomalaga kiritilgan?:", ans: "1994", exp: "O‘zbekiston milliy valyutasi — so‘m 1994-yil 1-iyulda muomalaga kiritilgan." }
+  ],
+  ingliz: [
+    { type: "mcq", topic: "Conditionals", q: "If I _____ you, I would start preparing immediately.", opts: ["am", "was", "were", "have been"], ans: 2, exp: "Second Conditional (noreal shart gap) da barcha shaxslar uchun 'were' ishlatiladi." },
+    { type: "mcq", topic: "Tenses", q: "By the time the exam starts, we _____ all rules.", opts: ["will revise", "will have revised", "revised", "are revising"], ans: 1, exp: "'By the time + Present Simple' kelasi zamondagi tugallangan ish-harakat (Future Perfect: will have revised) ni talab qiladi." },
+    { type: "mcq", topic: "Vocabulary", q: "Synonym to 'crucial':", opts: ["optional", "vital", "minor", "unclear"], ans: 1, exp: "'Crucial' va 'vital' so‘zlari 'o‘ta muhim, hal qiluvchi' ma'nosini bildiradi." },
+    { type: "mcq", topic: "Inversion", q: "Not only _____ the test, but he also got the top score.", opts: ["he passed", "did he pass", "he did pass", "passed he"], ans: 1, exp: "Gap boshida 'Not only' kelsa inversiya (so‘roq gap tartibi) qo‘llanadi: did he pass." },
+    { type: "text", topic: "Open Cloze", q: "Bo‘sh joyga mos predlogni yozing: She is interested ___ learning English.", ans: "in", exp: "'Interested' sifatidan keyin har doim 'in' predlogi keladi (interested in)." },
+    { type: "mcq", topic: "Gerund", q: "She avoided _____ him about her results.", opts: ["to tell", "telling", "tell", "told"], ans: 1, exp: "'Avoid' fe'lidan keyin har doim Gerund (fe'l + -ing: telling) ishlatiladi." },
+    { type: "mcq", topic: "Passive", q: "The book _____ by millions of students.", opts: ["reads", "is read", "is reading", "has read"], ans: 1, exp: "Present Simple Passive (majhul nisbat): is read." },
+    { type: "mcq", topic: "Prepositions", q: "He has been studying English _____ five years.", opts: ["since", "for", "during", "from"], ans: 1, exp: "Vaqt davomiyligi (five years) oldidan 'for' ishlatiladi." },
+    { type: "mcq", topic: "Modals", q: "You _____ wear a uniform; it's mandatory.", opts: ["must", "might", "can", "needn't"], ans: 0, exp: "Majburiylik (mandatory) ma'nosida 'must' modal fe'li ishlatiladi." },
+    { type: "text", topic: "Open Cloze", q: "Bo‘sh joyga mos so‘zni yozing: Let's go to the library, _____ we?", ans: "shall", exp: "'Let's' bilan boshlangan gaplarning tasdiq/so‘roq dumi (question tag) — 'shall we?'." }
+  ]
+};
+
+const uniqueBank = {
+  matematika: [
+    { type: "mcq", topic: "Algebra", q: "3x - 7 = 2x + 5 tenglamaning ildizini toping.", opts: ["12", "2", "-2", "10"], ans: 0, exp: "3x - 2x = 5 + 7 => x = 12." },
+    { type: "mcq", topic: "Kvadrat tenglama", q: "x² - 5x + 6 = 0 tenglamaning ildizlari yig‘indisini toping.", opts: ["5", "-5", "6", "-6"], ans: 0, exp: "Viyet teoremasiga ko‘ra x₁ + x₂ = -b/a = 5." },
+    { type: "mcq", topic: "Foiz", q: "200 ning 15% ini toping.", opts: ["25", "30", "35", "40"], ans: 1, exp: "200 * 0.15 = 30." },
+    { type: "mcq", topic: "Geometriya", q: "Teng yonli uchburchakning yon tomonlari 7 sm dan, asosi 6 sm. Perimetrini toping.", opts: ["13 sm", "20 sm", "21 sm", "14 sm"], ans: 1, exp: "P = 7 + 7 + 6 = 20 sm." },
+    { type: "text", topic: "Yozma masala", q: "√144 + √25 ifodaning qiymatini yozing:", ans: "17", exp: "√144 = 12 va √25 = 5. 12 + 5 = 17." },
+    { type: "mcq", topic: "Daraja", q: "(2³)² ni soddalashtiring.", opts: ["2⁵", "2⁶", "2⁹", "4³"], ans: 1, exp: "(aᵐ)ⁿ = aᵐⁿ => (2³)² = 2⁶ = 64." },
+    { type: "mcq", topic: "Progressiya", q: "Geometrik progressiyada b₁ = 2 va q = 3 bo‘lsa, b₄ ni toping.", opts: ["18", "36", "54", "24"], ans: 2, exp: "b₄ = b₁ * q³ = 2 * 27 = 54." },
+    { type: "mcq", topic: "Trigonometriya", q: "tg(45°) + sin(90°) ni hisoblang.", opts: ["1", "2", "1.5", "0"], ans: 1, exp: "tg(45°) = 1 va sin(90°) = 1. 1 + 1 = 2." },
+    { type: "mcq", topic: "Aylana", q: "Radiusi 5 sm bo‘lgan doira yuzini π orqali ifodalang.", opts: ["10π sm²", "25π sm²", "5π sm²", "20π sm²"], ans: 1, exp: "S = πr² = π * 5² = 25π sm²." },
+    { type: "text", topic: "Yozma masala", q: "15% i 45 ga teng bo‘lgan sonni yozing:", ans: "300", exp: "45 / 0.15 = 300." },
+    { type: "mcq", topic: "Kasr", q: "3/4 + 1/6 kasrlar yig‘indisini toping.", opts: ["11/12", "5/6", "4/10", "7/12"], ans: 0, exp: "Umumiy maxraj 12: (9 + 2)/12 = 11/12." },
+    { type: "mcq", topic: "Modul", q: "|2x - 6| = 4 tenglamaning katta ildizini toping.", opts: ["5", "1", "-5", "3"], ans: 0, exp: "2x - 6 = 4 => x = 5; 2x - 6 = -4 => x = 1. Kattasi 5." },
+    { type: "mcq", topic: "Funksiya", q: "f(x) = 2x² - 3 bo‘lsa, f(-2) ni toping.", opts: ["5", "-7", "1", "11"], ans: 0, exp: "f(-2) = 2*(-2)² - 3 = 8 - 3 = 5." },
+    { type: "mcq", topic: "Uchburchak", q: "Uchburchakning ikki burchagi 40° va 65° bo‘lsa, uchinchi burchagini toping.", opts: ["75°", "85°", "65°", "70°"], ans: 0, exp: "180° - (40° + 65°) = 75°." },
+    { type: "text", topic: "Yozma masala", q: "0.25 * 80 ni hisoblang:", ans: "20", exp: "0.25 = 1/4. 80 / 4 = 20." },
+    { type: "mcq", topic: "Ko‘phad", q: "(x + 3)(x - 3) ni ko‘paytma shaklida yozing.", opts: ["x² - 9", "x² + 9", "x² - 6x + 9", "x² - 3"], ans: 0, exp: "Qisqa ko‘paytirish formulasi: (a+b)(a-b) = a² - b² => x² - 9." },
+    { type: "mcq", topic: "Ehtimollik", q: "Qutida 4 ta qizil va 6 ta ko‘k shar bor. Tasodifiy olingan sharning qizil bo‘lish ehtimoli:", opts: ["0.4", "0.6", "0.25", "0.5"], ans: 0, exp: "P = 4 / (4 + 6) = 4/10 = 0.4." },
+    { type: "mcq", topic: "Tengsizlik", q: "5x - 10 > 0 tengsizlikni yeching.", opts: ["x > 2", "x < 2", "x > 5", "x < -2"], ans: 0, exp: "5x > 10 => x > 2." },
+    { type: "mcq", topic: "To‘g‘ri to‘rtburchak", q: "Tomonlari 9 sm va 4 sm bo‘lgan to‘g‘ri to‘rtburchak yuzini toping.", opts: ["36 sm²", "26 sm²", "13 sm²", "72 sm²"], ans: 0, exp: "S = 9 * 4 = 36 sm²." },
+    { type: "text", topic: "Yozma masala", q: "7² - 5² ni hisoblang:", ans: "24", exp: "49 - 25 = 24." },
+    { type: "mcq", topic: "Logarifm", q: "log₃(81) qiymatini toping.", opts: ["3", "4", "9", "27"], ans: 1, exp: "3⁴ = 81 bo‘lgani uchun log₃(81) = 4." },
+    { type: "mcq", topic: "Proporsiya", q: "x / 6 = 15 / 10 proporsiyadan x ni toping.", opts: ["9", "6", "12", "8"], ans: 0, exp: "x = (6 * 15) / 10 = 90 / 10 = 9." },
+    { type: "mcq", topic: "Hosila", q: "y = x⁴ funksiyaning hosilasini toping.", opts: ["4x³", "3x⁴", "4x⁴", "x³"], ans: 0, exp: "(xⁿ)' = n·xⁿ⁻¹ => (x⁴)' = 4x³." },
+    { type: "mcq", topic: "Romb", q: "Diagonallari 6 sm va 8 sm bo‘lgan rombning yuzini toping.", opts: ["24 sm²", "48 sm²", "14 sm²", "12 sm²"], ans: 0, exp: "S = (d₁ * d₂) / 2 = (6 * 8) / 2 = 24 sm²." },
+    { type: "text", topic: "Yozma masala", q: "100 dan 20% ga orttirilgan sonni yozing:", ans: "120", exp: "100 + 100 * 0.20 = 120." },
+    { type: "mcq", topic: "Kombinatorika", q: "4 kishidan iborat guruhdan 2 kishini necha xil usulda tanlash mumkin?", opts: ["6", "12", "8", "4"], ans: 0, exp: "C₄² = 4! / (2!·2!) = 6." },
+    { type: "mcq", topic: "Kasr tenglama", q: "12 / x = 4 tenglamani yeching.", opts: ["3", "4", "48", "8"], ans: 0, exp: "x = 12 / 4 = 3." },
+    { type: "mcq", topic: "Vektor", q: "a(3; 4) vektorning uzunligini toping.", opts: ["5", "7", "12", "25"], ans: 0, exp: "|a| = √(3² + 4²) = √25 = 5." },
+    { type: "mcq", topic: "Silindr", q: "Asosi radiusi 3 sm, balandligi 5 sm bo‘lgan silindr hajmini π orqali toping.", opts: ["45π sm³", "15π sm³", "30π sm³", "75π sm³"], ans: 0, exp: "V = πr²h = π * 9 * 5 = 45π sm³." },
+    { type: "text", topic: "Yozma masala", q: "3³ + 2³ ni hisoblang:", ans: "35", exp: "27 + 8 = 35." },
+    { type: "mcq", topic: "O‘rta arifmetik", q: "4, 8, 12, 16 sonlarining o‘rta arifmetigini toping.", opts: ["10", "8", "12", "9"], ans: 0, exp: "(4 + 8 + 12 + 16) / 4 = 40 / 4 = 10." },
+    { type: "mcq", topic: "Irratsional tenglama", q: "√(x + 5) = 4 tenglamani yeching.", opts: ["11", "21", "9", "3"], ans: 0, exp: "x + 5 = 16 => x = 11." },
+    { type: "mcq", topic: "Burchak", q: "Yoyiq burchak necha gradusga teng?", opts: ["180°", "90°", "360°", "60°"], ans: 0, exp: "Yoyiq burchak 180° ga teng." },
+    { type: "mcq", topic: "Ko‘paytuvchilarga ajratish", q: "x² - 16 ni ko‘paytuvchilarga ajrating.", opts: ["(x-4)(x+4)", "(x-8)(x+2)", "(x-4)²", "(x+4)²"], ans: 0, exp: "x² - 16 = (x - 4)(x + 4)." },
+    { type: "text", topic: "Yozma masala", q: "18 va 24 ning eng katta umumiy bo‘luvchisini (EKUB) yozing:", ans: "6", exp: "18 va 24 ni birgalikda bo‘ladigan eng katta son — 6." },
+    { type: "mcq", topic: "Ko‘rsatkichli tenglama", q: "5ˣ = 125 bo‘lsa, x ni toping.", opts: ["3", "5", "25", "2"], ans: 0, exp: "125 = 5³ => x = 3." },
+    { type: "mcq", topic: "Trapetsiya", q: "Asoslari 6 sm va 10 sm, balandligi 4 sm bo‘lgan trapetsiya yuzini toping.", opts: ["32 sm²", "64 sm²", "20 sm²", "40 sm²"], ans: 0, exp: "S = ((6 + 10)/2) * 4 = 8 * 4 = 32 sm²." },
+    { type: "mcq", topic: "Progressiya", q: "a₁ = 10, d = -2 bo‘lsa, a₆ ni toping.", opts: ["0", "2", "-2", "20"], ans: 0, exp: "a₆ = 10 + 5*(-2) = 0." },
+    { type: "mcq", topic: "Trigonometriya", q: "sin²(30°) + cos²(30°) nimaga teng?", opts: ["1", "0.5", "0", "2"], ans: 0, exp: "Asosiy trigonometrik ayniyatga ko‘ra sin²α + cos²α = 1." },
+    { type: "text", topic: "Yozma masala", q: "12 va 18 ning eng kichik umumiy karralisini (EKUK) yozing:", ans: "36", exp: "12 va 18 ga bo‘linadigan eng kichik musbat son — 36." },
+    { type: "mcq", topic: "Algebra", q: "2(x - 3) + 4 = 10 tenglamani yeching.", opts: ["6", "3", "5", "4"], ans: 0, exp: "2x - 6 + 4 = 10 => 2x = 12 => x = 6." },
+    { type: "mcq", topic: "Geometriya", q: "Kvadratning perimetri 28 sm bo‘lsa, tomonini toping.", opts: ["7 sm", "14 sm", "4 sm", "56 sm"], ans: 0, exp: "a = P / 4 = 28 / 4 = 7 sm." },
+    { type: "mcq", topic: "Logarifm", q: "log₁₀(1000) qiymatini toping.", opts: ["3", "2", "4", "10"], ans: 0, exp: "10³ = 1000 => log₁₀(1000) = 3." },
+    { type: "mcq", topic: "Foiz", q: "80 dan 25% ni toping.", opts: ["20", "16", "25", "40"], ans: 0, exp: "80 * 0.25 = 20." },
+    { type: "text", topic: "Yozma masala", q: "9! / 8! ni hisoblang:", ans: "9", exp: "9! / 8! = (9 * 8!) / 8! = 9." },
+    { type: "mcq", topic: "Funksiya", q: "y = -3x + 6 funksiyaning x o‘qi bilan kesishish nuqtasini toping.", opts: ["(2; 0)", "(0; 6)", "(6; 0)", "(-2; 0)"], ans: 0, exp: "y = 0 qo‘ysak: -3x + 6 = 0 => x = 2." },
+    { type: "mcq", topic: "Kub", q: "Hajmi 27 sm³ bo‘lgan kubning qirrasini toping.", opts: ["3 sm", "9 sm", "6 sm", "4 sm"], ans: 0, exp: "a³ = 27 => a = 3 sm." },
+    { type: "mcq", topic: "Kvadrat tenglama", q: "x² - 9 = 0 tenglamaning ildizlarini toping.", opts: ["3 va -3", "9 va -9", "3", "-3"], ans: 0, exp: "x² = 9 => x = ±3." },
+    { type: "mcq", topic: "Integral", q: "∫₀¹ 4x³ dx ni hisoblang.", opts: ["1", "4", "2", "0"], ans: 0, exp: "x⁴ |₀¹ = 1⁴ - 0⁴ = 1." },
+    { type: "text", topic: "Yozma masala", q: "1 dan 10 gacha bo‘lgan natural sonlar yig‘indisini yozing:", ans: "55", exp: "S = (1 + 10) * 10 / 2 = 55." },
+    { type: "mcq", topic: "Algebra", q: "x + y = 12 va x - y = 4 bo‘lsa, x ni toping.", opts: ["8", "4", "6", "10"], ans: 0, exp: "Ikki tenglamani qo‘shsak: 2x = 16 => x = 8." },
+    { type: "mcq", topic: "Geometriya", q: "Aylana diametri 14 sm bo‘lsa, radiusini toping.", opts: ["7 sm", "28 sm", "49 sm", "3.5 sm"], ans: 0, exp: "r = d / 2 = 14 / 2 = 7 sm." },
+    { type: "mcq", topic: "Trigonometriya", q: "cos(0°) + cos(180°) ni hisoblang.", opts: ["0", "1", "2", "-1"], ans: 0, exp: "cos(0°) = 1 va cos(180°) = -1. 1 + (-1) = 0." },
+    { type: "mcq", topic: "Daraja", q: "7⁰ nimaga teng?", opts: ["1", "0", "7", "-1"], ans: 0, exp: "Noldan farqli har qanday sonning nol darajasi 1 ga teng." },
+    { type: "text", topic: "Yozma masala", q: "36 ning 50% ini yozing:", ans: "18", exp: "36 * 0.5 = 18." },
+    { type: "mcq", topic: "Limit", q: "lim(x→3) (2x + 1) ni toping.", opts: ["7", "6", "5", "3"], ans: 0, exp: "2*3 + 1 = 7." },
+    { type: "mcq", topic: "Uchburchak", q: "Teng tomonli uchburchakning har bir burchagi necha gradus?", opts: ["60°", "90°", "45°", "120°"], ans: 0, exp: "180° / 3 = 60°." },
+    { type: "mcq", topic: "Kasr", q: "5/8 kasrni o‘nli kasr ko‘rinishida yozing.", opts: ["0.625", "0.58", "0.65", "0.75"], ans: 0, exp: "5 / 8 = 0.625." },
+    { type: "mcq", topic: "Progressiya", q: "Arifmetik progressiyada a₃ = 7, a₅ = 13 bo‘lsa, a₄ ni toping.", opts: ["10", "9", "11", "8"], ans: 0, exp: "a₄ = (7 + 13) / 2 = 10." },
+    { type: "text", topic: "Yozma masala", q: "11² ni hisoblang:", ans: "121", exp: "11 * 11 = 121." },
+    { type: "mcq", topic: "Tengsizlik", q: "-2x < 8 tengsizlikni yeching.", opts: ["x > -4", "x < -4", "x > 4", "x < 4"], ans: 0, exp: "Manfiy songa bo‘lganda ishora o‘zgaradi: x > -4." },
+    { type: "mcq", topic: "Parallelepiped", q: "O‘lchamlari 2 sm, 3 sm, 5 sm bo‘lgan to‘g‘ri burchakli parallelepiped hajmini toping.", opts: ["30 sm³", "10 sm³", "31 sm³", "60 sm³"], ans: 0, exp: "V = 2 * 3 * 5 = 30 sm³." },
+    { type: "mcq", topic: "Logarifm", q: "log₂(16) - log₂(4) ni hisoblang.", opts: ["2", "4", "12", "3"], ans: 0, exp: "4 - 2 = 2." },
+    { type: "mcq", topic: "Foiz", q: "Narxi 50 000 so‘m bo‘lgan mahsulot 10% arzonlasa, qancha bo‘ladi?", opts: ["45 000", "40 000", "55 000", "48 000"], ans: 0, exp: "50 000 - 5 000 = 45 000 so‘m." },
+    { type: "text", topic: "Yozma masala", q: "√81 ni yozing:", ans: "9", exp: "9² = 81 => √81 = 9." },
+    { type: "mcq", topic: "Ko‘phad", q: "(x + 2)² ni oching.", opts: ["x² + 4x + 4", "x² + 4", "x² + 2x + 4", "x² - 4x + 4"], ans: 0, exp: "(a + b)² = a² + 2ab + b² => x² + 4x + 4." },
+    { type: "mcq", topic: "Ehtimollik", q: "Tanga tashlanganda gerb tushish ehtimoli qancha?", opts: ["0.5", "0.25", "1", "0"], ans: 0, exp: "2 ta teng ehtimolli holatdan bittasi: 1/2 = 0.5." },
+    { type: "mcq", topic: "Hosila", q: "y = 5x funksiyaning hosilasini toping.", opts: ["5", "5x", "0", "1"], ans: 0, exp: "(kx)' = k => (5x)' = 5." },
+    { type: "mcq", topic: "Aylana uzunligi", q: "Radiusi 6 sm bo‘lgan aylana uzunligini π orqali toping.", opts: ["12π sm", "36π sm", "6π sm", "24π sm"], ans: 0, exp: "C = 2πr = 2π * 6 = 12π sm." },
+    { type: "text", topic: "Yozma masala", q: "2⁴ + 2⁵ ni hisoblang:", ans: "48", exp: "16 + 32 = 48." },
+    { type: "mcq", topic: "Proporsiya", q: "4 : 8 = x : 16 tenglikdan x ni toping.", opts: ["8", "4", "12", "2"], ans: 0, exp: "x = (4 * 16) / 8 = 8." },
+    { type: "mcq", topic: "Kvadrat ildiz", q: "√(36 * 4) ni hisoblang.", opts: ["12", "24", "144", "10"], ans: 0, exp: "√36 * √4 = 6 * 2 = 12." },
+    { type: "mcq", topic: "Trigonometriya", q: "sin(30°) + cos(60°) ni toping.", opts: ["1", "0.5", "√3", "0"], ans: 0, exp: "0.5 + 0.5 = 1." },
+    { type: "mcq", topic: "Algebra", q: "x / 3 + 2 = 6 tenglamani yeching.", opts: ["12", "24", "8", "6"], ans: 0, exp: "x / 3 = 4 => x = 12." },
+    { type: "text", topic: "Yozma masala", q: "6! / 5! ni hisoblang:", ans: "6", exp: "6! / 5! = 6." },
+    { type: "mcq", topic: "Geometriya", q: "Kvadratning yuzi 49 sm² bo‘lsa, perimetrini toping.", opts: ["28 sm", "14 sm", "49 sm", "21 sm"], ans: 0, exp: "Tomoni a = 7 sm, perimetri P = 4 * 7 = 28 sm." },
+    { type: "mcq", topic: "Progressiya", q: "b₁ = 1, q = 2 bo‘lsa, dastlabki 4 ta had yig‘indisini toping.", opts: ["15", "8", "16", "10"], ans: 0, exp: "1 + 2 + 4 + 8 = 15." },
+    { type: "mcq", topic: "Logarifm", q: "log₅(25) + log₅(5) ni hisoblang.", opts: ["3", "2", "5", "4"], ans: 0, exp: "2 + 1 = 3." },
+    { type: "mcq", topic: "Foiz", q: "250 sonining 40% ini toping.", opts: ["100", "90", "80", "120"], ans: 0, exp: "250 * 0.4 = 100." },
+    { type: "text", topic: "Yozma masala", q: "14² ni hisoblang:", ans: "196", exp: "14 * 14 = 196." },
+    { type: "mcq", topic: "Funksiya", q: "y = x² - 1 funksiyaning x = 3 nuqtadagi qiymatini toping.", opts: ["8", "5", "10", "6"], ans: 0, exp: "3² - 1 = 9 - 1 = 8." },
+    { type: "mcq", topic: "Integral", q: "∫₁² 2x dx ni hisoblang.", opts: ["3", "4", "2", "6"], ans: 0, exp: "x² |₁² = 2² - 1² = 4 - 1 = 3." },
+    { type: "mcq", topic: "Tenglama", q: "7x - 14 = 0 ildizini toping.", opts: ["2", "-2", "7", "14"], ans: 0, exp: "7x = 14 => x = 2." },
+    { type: "mcq", topic: "Uchburchak", q: "Katetlari 3 sm va 4 sm bo‘lgan to‘g‘ri burchakli uchburchak gipotenuzasini toping.", opts: ["5 sm", "7 sm", "12 sm", "6 sm"], ans: 0, exp: "√(3² + 4²) = 5 sm." },
+    { type: "text", topic: "Yozma masala", q: "300 ning 10% ini yozing:", ans: "30", exp: "300 * 0.10 = 30." },
+    { type: "mcq", topic: "Daraja", q: "(1/2)³ nimaga teng?", opts: ["1/8", "1/6", "3/2", "1/4"], ans: 0, exp: "1³ / 2³ = 1/8." },
+    { type: "mcq", topic: "Ko‘phad", q: "a² - b² ifodani yoying.", opts: ["(a-b)(a+b)", "(a-b)²", "(a+b)²", "a²+2ab+b²"], ans: 0, exp: "Kvadratlar ayirmasi formulasi: (a - b)(a + b)." },
+    { type: "mcq", topic: "Limit", q: "lim(x→0) (5x + 3) ni toping.", opts: ["3", "5", "8", "0"], ans: 0, exp: "5*0 + 3 = 3." },
+    { type: "mcq", topic: "O‘rta arifmetik", q: "5, 10, 15 sonlarining o‘rta arifmetigini toping.", opts: ["10", "15", "5", "12"], ans: 0, exp: "(5 + 10 + 15) / 3 = 30 / 3 = 10." },
+    { type: "text", topic: "Yozma masala", q: "15² ni hisoblang:", ans: "225", exp: "15 * 15 = 225." }
+  ],
+  onatili: [
+    { type: "mcq", topic: "Morfologiya", q: "Fe'lning nechta mayli bor?", opts: ["3 ta", "4 ta", "5 ta", "6 ta"], ans: 2, exp: "Fe'l mayllari 5 ta: ijro, buyruq-istak, shart, maqsad va shartli mayllar (yoki darslikka ko‘ra 5 mayl)." },
+    { type: "mcq", topic: "Adabiyot", q: "«Boburnoma» asarining muallifi kim?", opts: ["Zahiriddin Muhammad Bobur", "Alisher Navoiy", "Ogahiy", "Gulxaniy"], ans: 0, exp: "«Boburnoma» — Zahiriddin Muhammad Boburning tarixiy-memuar asari." },
+    { type: "mcq", topic: "Fonetika", q: "So‘zdagi tovushlar va harflar soni teng bo‘lmagan holat qaysi?", opts: ["tutuq belgisi ishlatilgan so‘zlar", "oddiy qo‘sh unlilar", "qisqa so‘zlar", "bo‘g‘in ko‘chirilmaydigan so‘zlar"], ans: 0, exp: "Tutuq belgisi (’) tovush bildirmaydi, shuning uchun unday so‘zlarda harf ko‘p, tovush kam bo‘ladi." },
+    { type: "mcq", topic: "Sintaksis", q: "Undalma gapning qanday bo‘lagi hisoblanadi?", opts: ["Gap bo‘lagi emas", "Ega", "Kesim", "Aniqlovchi"], ans: 0, exp: "Undalma so‘zlovchi nutq qaratilgan shaxs yoki narsani bildiradi, gap bo‘lagi sanalmaydi." },
+    { type: "text", topic: "Yozma savol", q: "«O‘tkan kunlar» romanining muallifi familiyasini yozing:", ans: "Qodiriy", exp: "«O‘tkan kunlar» romanini Abdulla Qodiriy yozgan." },
+    { type: "mcq", topic: "Leksika", q: "Omonim so‘zlar qatorini toping.", opts: ["yoz (fasl) — yoz (fasl emas, fe'l)", "baland — past", "baxt — saodat", "go‘zal — chiroyli"], ans: 0, exp: "Shakli bir xil, ma'nosi har xil so‘zlar omonim deyiladi." },
+    { type: "mcq", topic: "Adabiyot", q: "«Zarbulmasal» asarining muallifi kim?", opts: ["Gulxaniy", "Muqimiy", "Furqat", "Avaz O‘tar"], ans: 0, exp: "«Zarbulmasal» muallifi — XVIII–XIX asr ijodkori Muhammadsharif Gulxaniy." },
+    { type: "mcq", topic: "Punktuatsiya", q: "Uyushiq bo‘laklar orasida vergul qo‘yiladigan holat:", opts: ["bog‘lovchisiz bog‘langanda", "bitta 'va' bog‘lovchisi kelganda", "so‘roq gap oxirida", "undov gap oxirida"], ans: 0, exp: "Uyushiq bo‘laklar o‘zaro sanash ohangida, bog‘lovchisiz bog‘langanda vergul qo‘yiladi." },
+    { type: "mcq", topic: "Morfologiya", q: "Sonning qaysi turi tartibni bildiradi?", opts: ["Tartib son", "Dona son", "Chama son", "Jamlovchi son"], ans: 0, exp: "Qanday? Nechanchi? so‘rog‘iga javob berib, predmetning tartibini bildiruvchi son — tartib son." },
+    { type: "text", topic: "Yozma savol", q: "«Mahbub ul-qulub» asarining muallifi ismini yozing:", ans: "Alisher Navoiy", exp: "«Mahbub ul-qulub» (Qalblar sevgilisi) Alisher Navoiyning so‘nggi yirik nasriy asari." },
+    { type: "mcq", topic: "Adabiyot", q: "«Farhod va Shirin» dostonining bosh qahramoni kim?", opts: ["Farhod", "Majnun", "Bahrom", "Iskandar"], ans: 0, exp: "«Farhod va Shirin» dostonining bosh qahramoni — Farhod." },
+    { type: "mcq", topic: "Sintaksis", q: "Ajratilgan bo‘laklar qanday tinish belgisi bilan ajratiladi?", opts: ["vergul yoki tire", "nuqtali vergul", "ikki nuqta", "qavs"], ans: 0, exp: "Gapdagi ajratilgan bo‘laklar ko‘pincha vergul yoki tire bilan ajratiladi." },
+    { type: "mcq", topic: "Imlo", q: "Qaysi so‘z to‘g‘ri yozilgan?", opts: ["mutaxassis", "mutaxasis", "mutahasiz", "mutahassis"], ans: 0, exp: "Imlo qoidasiga ko‘ra 'mutaxassis' so‘zi ikki 's' bilan yoziladi." },
+    { type: "mcq", topic: "Badiiy san'at", q: "Jonsiz narsani insonga xos xususiyat bilan tasvirlash:", opts: ["Jonlantirish (tashxis)", "Mubolag‘a", "Kinoya", "Istiora"], ans: 0, exp: "Jonsiz narsa yoki tabiat hodisasiga jonli xususiyat berish — jonlantirish." },
+    { type: "text", topic: "Yozma savol", q: "O‘zbek tilida nechta undosh tovush bor? (raqam bilan yozing):", ans: "23", exp: "Hozirgi o‘zbek adabiy tilida 23 ta undosh tovush bor." },
+    { type: "mcq", topic: "Adabiyot", q: "«Qutadg‘u bilig» asarining muallifi kim?", opts: ["Yusuf Xos Hojib", "Mahmud Koshg‘ariy", "Ahmad Yugnakiy", "Lutfiy"], ans: 0, exp: "«Qutadg‘u bilig» (Saodatga eltuvchi bilim) Yusuf Xos Hojib tomonidan yozilgan." },
+    { type: "mcq", topic: "Morfologiya", q: "Olmoshning qaysi turi shaxsni ko‘rsatadi?", opts: ["Kishilik olmoshi", "Ko‘rsatish olmoshi", "So‘roq olmoshi", "Belgilash olmoshi"], ans: 0, exp: "Men, sen, u, biz, siz, ular — kishilik olmoshlari." },
+    { type: "mcq", topic: "Leksika", q: "Antonim so‘zlar juftini toping.", opts: ["oq — qora", "yuz — bet", "shifokor — tabib", "quyosh — oftob"], ans: 0, exp: "Zid ma'noli so‘zlar antonim deyiladi: oq — qora." },
+    { type: "mcq", topic: "Adabiyot", q: "«Sariq devni minib» asarining muallifi kim?", opts: ["Xudoyberdi To‘xtaboyev", "Pirimqul Qodirov", "O‘tkir Hoshimov", "Tolib Yo‘ldosh"], ans: 0, exp: "«Sariq devni minib» romanini Xudoyberdi To‘xtaboyev yozgan." },
+    { type: "text", topic: "Yozma savol", q: "«Devonu lug‘atit turk» muallifi familiyasini yozing:", ans: "Koshg'ariy", exp: "«Devonu lug‘atit turk» asari muallifi — Mahmud Koshg‘ariy." },
+    { type: "mcq", topic: "Sintaksis", q: "Kirish so‘zlar ko‘pincha qanday ma'noni bildiradi?", opts: ["So‘zlovchining fikrga munosabatini", "Ish-harakatning bajarilish vaqtini", "Predmetning belgisini", "O‘rinni"], ans: 0, exp: "Kirish so‘zlar aytilayotgan fikrga ishonch, gumon, afsus kabi munosabatlarni ifodalaydi." },
+    { type: "mcq", topic: "Adabiyot", q: "«Layli va Majnun» dostoni qaysi adabiyotda keng tarqalgan mavzu?", opts: ["Sharq mumtoz adabiyoti", "Antik adabiyot", "Yevropa romantizmi", "Xalq og‘zaki ertaklari"], ans: 0, exp: "«Layli va Majnun» Sharq adabiyotida mashhur ishqiy doston syujetidir." },
+    { type: "mcq", topic: "Imlo", q: "To‘g‘ri yozilgan qo‘shma so‘zni toping.", opts: ["ko‘ngilochar", "ko‘ngil ochar", "ko‘ngil-ochar", "kungilochar"], ans: 0, exp: "'Ko‘ngilochar' qo‘shma so‘z sifatida qo‘shib yoziladi." },
+    { type: "mcq", topic: "Morfologiya", q: "Ravish qanday so‘z turkumi?", opts: ["O‘zgarmas so‘z turkumi", "Turlanuvchi so‘z turkumi", "Yordamchi so‘z turkumi", "Modal so‘z"], ans: 0, exp: "Ravish asosan o‘zgarmas so‘z turkumi bo‘lib, harakatning belgisini bildiradi." },
+    { type: "text", topic: "Yozma savol", q: "«Dunyoning ishlari» qissasining muallifi familiyasini yozing:", ans: "Hoshimov", exp: "«Dunyoning ishlari» qissasi muallifi — O‘tkir Hoshimov." },
+    { type: "mcq", topic: "Adabiyot", q: "«Hibat ul-haqoyiq» asarining muallifi kim?", opts: ["Ahmad Yugnakiy", "Atoyi", "Sakkokiy", "Muqimiy"], ans: 0, exp: "«Hibat ul-haqoyiq» (Haqiqatlar armug‘oni) Ahmad Yugnakiy qalamiga mansub." },
+    { type: "mcq", topic: "Sintaksis", q: "Qo‘shma gap turlari qaysilar?", opts: ["Bog‘langan, ergashgan, bog‘lovchisiz", "Sodda, yig‘iq, yoyiq", "Darak, so‘roq, buyruq", "Bir bosh bo‘lakli, ikki bosh bo‘lakli"], ans: 0, exp: "Qo‘shma gaplar bog‘langan, ergashgan va bog‘lovchisiz qo‘shma gaplarga bo‘linadi." },
+    { type: "mcq", topic: "Leksika", q: "Frazeologik ibora qaysi qatorda berilgan?", opts: ["ko‘kka sovurmoq", "kitob o‘qimoq", "qalam yozmoq", "uy qurmoq"], ans: 0, exp: "'Ko‘kka sovurmoq' — mol-mulkni behuda sarflamoq ma'nosidagi ibora." },
+    { type: "mcq", topic: "Adabiyot", q: "«Yulduzli tunlar» romanining muallifi kim?", opts: ["Pirimqul Qodirov", "Tog‘ay Murod", "Erkin Vohidov", "Abdulla Oripov"], ans: 0, exp: "Zahiriddin Muhammad Bobur haqidagi «Yulduzli tunlar» romanini Pirimqul Qodirov yozgan." },
+    { type: "text", topic: "Yozma savol", q: "«O‘zbekiston Respublikasining Davlat tili haqida»gi Qonun qaysi yili qabul qilingan?", ans: "1989", exp: "Davlat tili haqidagi Qonun 1989-yil 21-oktabrda qabul qilingan." },
+    { type: "mcq", topic: "Imlo", q: "Qaysi so‘z to‘g‘ri yozilgan?", opts: ["intervyu", "interviyu", "intervu", "intervyi"], ans: 0, exp: "Imlo lug‘atiga ko‘ra 'intervyu' deb yoziladi." },
+    { type: "mcq", topic: "Morfologiya", q: "Yordamchi so‘z turkumlarini toping.", opts: ["Ko‘makchi, bog‘lovchi, yuklama", "Ot, sifat, son", "Fe'l, ravish, olmosh", "Undalma, kirish, taqlid"], ans: 0, exp: "Yordamchi so‘z turkumlari — ko‘makchi, bog‘lovchi va yuklama." },
+    { type: "mcq", topic: "Adabiyot", q: "«Ruhlar isyoni» dostoni muallifi kim?", opts: ["Erkin Vohidov", "Abdulla Oripov", "Zulfiya", "Muhammad Yusuf"], ans: 0, exp: "«Ruhlar isyoni» dostonini Erkin Vohidov yozgan." },
+    { type: "mcq", topic: "Badiiy san'at", q: "Biror narsani haddan ziyod oshirib tasvirlash:", opts: ["Mubolag‘a", "Tashbeh", "Talmeh", "Tazod"], ans: 0, exp: "Haddan ortiq bo‘rttirib tasvirlash — mubolag‘a san'ati." },
+    { type: "text", topic: "Yozma savol", q: "«Sohibqiron» dostonining muallifi familiyasini yozing:", ans: "Oripov", exp: "«Sohibqiron» dramatik dostoni muallifi — Abdulla Oripov." },
+    { type: "mcq", topic: "Sintaksis", q: "Gapning ikkinchi darajali bo‘laklari qaysilar?", opts: ["Aniqlovchi, to‘ldiruvchi, hol", "Ega va kesim", "Faqat hol", "Faqat aniqlovchi"], ans: 0, exp: "Ikkinchi darajali bo‘laklar — aniqlovchi, to‘ldiruvchi va hol." },
+    { type: "mcq", topic: "Adabiyot", q: "«Ot kishnagan oqshom» asari muallifi kim?", opts: ["Tog‘ay Murod", "Shukur Xolmirzayev", "Asqad Muxtor", "Said Ahmad"], ans: 0, exp: "«Ot kishnagan oqshom» qissasini Tog‘ay Murod yozgan." },
+    { type: "mcq", topic: "Imlo", q: "Chiziqcha (-) bilan yoziladigan juft so‘zni toping.", opts: ["ota-ona", "kunbay", "birma-bir (chiziqchali takror)", "ko‘p yillik"], ans: 0, exp: "Juft so‘zlar odatda chiziqcha bilan yoziladi: ota-ona." },
+    { type: "mcq", topic: "Leksika", q: "Tarixiy so‘z (istorizm) ni toping.", opts: ["yasovul", "kompyuter", "smartfon", "internet"], ans: 0, exp: "Yasovul — o‘tmishdagi mansab/lavozim nomi bo‘lgan tarixiy so‘z." },
+    { type: "text", topic: "Yozma savol", q: "«Ufq» trilogiyasi muallifi ismini yozing:", ans: "Said Ahmad", exp: "«Ufq» trilogiyasi muallifi — Said Ahmad." },
+    { type: "mcq", topic: "Morfologiya", q: "Otlarning qaysi kategoriyasi sonni bildiradi?", opts: ["Ko‘plik (-lar)", "Kelishik", "Egalik", "Jins"], ans: 0, exp: "Otlar -lar qo‘shimchasi orqali ko‘plik shaklini oladi." },
+    { type: "mcq", topic: "Adabiyot", q: "«Lison ut-tayr» asarining ma'nosi nima?", opts: ["Qushlar tili", "Haqiqat kaliti", "Bahor nafasi", "Ilm nuri"], ans: 0, exp: "«Lison ut-tayr» — Alisher Navoiyning «Qush tili» ma'nosidagi dostoni." },
+    { type: "mcq", topic: "Punktuatsiya", q: "Ko‘chirma gap o‘zlashtirma gapga aylantirilganda nima o‘zgaradi?", opts: ["qo‘shtirnoq olib tashlanadi", "nuqta qo‘yilmaydi", "so‘z tartibi o‘zgarmaydi", "qo‘shtirnoq ikki barobar qo‘yiladi"], ans: 0, exp: "O‘zlashtirma gapda ko‘chirma gapning shakli o‘zgaradi va qo‘shtirnoq ishlatilmaydi." },
+    { type: "mcq", topic: "Fonetika", q: "Jarangsiz jufti bor undoshni toping.", opts: ["b (jufti p)", "m", "n", "l"], ans: 0, exp: "b — jarangli, p — jarangsiz jufti." },
+    { type: "text", topic: "Yozma savol", q: "«Chinor» romanining muallifi familiyasini yozing:", ans: "Muxtor", exp: "«Chinor» romani muallifi — Asqad Muxtor." },
+    { type: "mcq", topic: "Adabiyot", q: "«Ikki eshik orasi» romanining muallifi kim?", opts: ["O‘tkir Hoshimov", "Odil Yoqubov", "Mirmuhsin", "Ulug‘bek Hamdam"], ans: 0, exp: "«Ikki eshik orasi» romanini O‘tkir Hoshimov yozgan." },
+    { type: "mcq", topic: "Sintaksis", q: "Qaratqich aniqlovchi qaysi kelishik qo‘shimchasini oladi?", opts: ["-ning", "-ni", "-ga", "-da"], ans: 0, exp: "Qaratqich aniqlovchi -ning (qaratqich kelishigi) qo‘shimchasi bilan bog‘lanadi." },
+    { type: "mcq", topic: "Imlo", q: "Qaysi so‘z to‘g‘ri yozilgan?", opts: ["samaradorlik", "samardorlik", "samaradorliq", "samardorliq"], ans: 0, exp: "'Samaradorlik' so‘zi to‘g‘ri yozilgan." },
+    { type: "mcq", topic: "Badiiy san'at", q: "Tarixiy shaxs yoki voqeaga ishora qilish san'ati:", opts: ["Talmeh", "Tazod", "Tashbeh", "Mubolag‘a"], ans: 0, exp: "Mashhur tarixiy yoki afsonaviy voqea/shaxsga ishora — talmeh." },
+    { type: "text", topic: "Yozma savol", q: "«Ulug‘bek xazinasi» romanining muallifi familiyasini yozing:", ans: "Yoqubov", exp: "«Ulug‘bek xazinasi» romani muallifi — Odil Yoqubov." },
+    { type: "mcq", topic: "Morfologiya", q: "Qaysi qo‘shimcha yasovchi hisoblanadi?", opts: ["-chi (ishchi)", "-lar", "-ning", "-da"], ans: 0, exp: "-chi qo‘shimchasi yangi so‘z yasaydi (ish -> ishchi)." },
+    { type: "mcq", topic: "Adabiyot", q: "«Qora ko‘zlar» romanining muallifi kim?", opts: ["Tog‘ay Murod", "Abdulla Qahhor", "G‘afur G‘ulom", "Hamza"], ans: 0, exp: "«Qora ko‘zlar» romanini Tog‘ay Murod yozgan." },
+    { type: "mcq", topic: "Leksika", q: "Neologizm (yangi paydo bo‘lgan so‘z) ni toping.", opts: ["startap", "chig‘iriq", "devonbegi", "mirzaboshi"], ans: 0, exp: "Startap — zamonaviy davrda faol kirib kelgan yangi so‘z." },
+    { type: "mcq", topic: "Sintaksis", q: "Kesimning ifodalanish usulini toping: 'Kitob — bilim manbai.'", opts: ["Ot kesim", "Fe'l kesim", "Sifat kesim", "Ravish kesim"], ans: 0, exp: "Kesim ot ('manbai') bilan ifodalangan." },
+    { type: "text", topic: "Yozma savol", q: "«Sinchalak» qissasining muallifi familiyasini yozing:", ans: "Qahhor", exp: "«Sinchalak» qissasi muallifi — Abdulla Qahhor." },
+    { type: "mcq", topic: "Adabiyot", q: "«Saddi Iskandariy» dostonining muallifi kim?", opts: ["Alisher Navoiy", "Jomiy", "Nizomiy", "Xusrav Dehlaviy"], ans: 0, exp: "«Saddi Iskandariy» — Navoiy «Xamsa»sining beshinchi dostoni." },
+    { type: "mcq", topic: "Imlo", q: "Qaysi so‘z to‘g‘ri yozilgan?", opts: ["muammoli", "muamoli", "muammali", "muamali"], ans: 0, exp: "'Muammo' so‘zidan yasalgan sifat — 'muammoli'." },
+    { type: "mcq", topic: "Morfologiya", q: "Sifatdosh qaysi so‘z turkumiga xos xususiyatlarni birlashtiradi?", opts: ["Fe'l va sifat", "Ot va son", "Ravish va olmosh", "Bog‘lovchi va yuklama"], ans: 0, exp: "Sifatdosh ham fe'lga, ham sifatga xos belgilarga ega." },
+    { type: "mcq", topic: "Punktuatsiya", q: "Gap oxirida his-hayajon ifodalansa, qaysi belgi qo‘yiladi?", opts: ["undov belgisi (!)", "nuqta (.)", "vergul (,)", "ikki nuqta (:)"], ans: 0, exp: "Kuchli his-hayajon bildirilgan gap oxirida undov belgisi qo‘yiladi." },
+    { type: "text", topic: "Yozma savol", q: "«O‘zbekiston» qasidasining muallifi familiyasini yozing:", ans: "Oripov", exp: "«O‘zbekiston» qasidasini Abdulla Oripov yozgan." },
+    { type: "mcq", topic: "Adabiyot", q: "«Yillar armoni» asari muallifi kim?", opts: ["Said Ahmad", "O‘tkir Hoshimov", "Shukur Xolmirzayev", "Erkin A'zam"], ans: 0, exp: "«Yillar armoni» asarini Said Ahmad yozgan." },
+    { type: "mcq", topic: "Leksika", q: "Shevaga xos so‘zni toping.", opts: ["savat (ayrim shevalarda savat/to‘qim)", "ona", "kitob", "maktab"], ans: 0, exp: "Hududiy farqlanadigan so‘zlar sheva so‘zlari hisoblanadi." },
+    { type: "mcq", topic: "Sintaksis", q: "To‘ldiruvchi qaysi kelishiklarda kela oladi?", opts: ["Tushum, jo‘nalish, o‘rin-payt, chiqish", "Faqat bosh kelishik", "Faqat qaratqich", "Faqat egalik"], ans: 0, exp: "Vositali va vositasiz to‘ldiruvchilar tegishli kelishik shakllarida keladi." },
+    { type: "mcq", topic: "Imlo", q: "Qaysi so‘z to‘g‘ri yozilgan?", opts: ["taassurot", "taasurot", "taassurat", "tasurot"], ans: 0, exp: "'Taassurot' so‘zi ikki 'a' va ikki 's' bilan yoziladi." },
+    { type: "text", topic: "Yozma savol", q: "«Sab'ai sayyor» dostonining muallifi ismini yozing:", ans: "Alisher Navoiy", exp: "«Sab'ai sayyor» (Yetti sayyora) — Alisher Navoiy dostoni." },
+    { type: "mcq", topic: "Adabiyot", q: "«Qorako‘z majnun» asari muallifi kim?", opts: ["Said Ahmad", "Tog‘ay Murod", "Xayriddin Sulton", "Nazar Eshonqul"], ans: 0, exp: "«Qorako‘z majnun» hikoyasini Said Ahmad yozgan." },
+    { type: "mcq", topic: "Morfologiya", q: "Bog‘lovchi vazifasida keladigan so‘zni toping.", opts: ["lekin", "kecha", "tez", "baland"], ans: 0, exp: "'Lekin' — zidlov bog‘lovchisi." },
+    { type: "mcq", topic: "Badiiy san'at", q: "Bir narsani boshqasiga o‘xshatib tasvirlash:", opts: ["Tashbeh (o‘xshatish)", "Tazod", "Kinoya", "Istiora"], ans: 0, exp: "O‘xshatish — tashbeh badiiy san'ati." },
+    { type: "mcq", topic: "Sintaksis", q: "Ergash gapli qo‘shma gapda nechta kesim bo‘ladi?", opts: ["Kamida ikkita", "Faqat bitta", "Bitta ham bo‘lmaydi", "Faqat sifat kesim"], ans: 0, exp: "Qo‘shma gapda kamida ikkita kesimlik markazi (gap) bo‘ladi." },
+    { type: "text", topic: "Yozma savol", q: "«Kichkina shahzoda» asari muallifi familiyasini yozing:", ans: "Sent-Ekzyuperi", exp: "«Kichkina shahzoda» muallifi — Antuan de Sent-Ekzyuperi." },
+    { type: "mcq", topic: "Adabiyot", q: "«Mehrobdan chayon»da Anvar qayerda mirzalik qiladi?", opts: ["Xon saroyida", "Bozorda", "Dengizda", "Tog‘da"], ans: 0, exp: "Anvar Qo‘qon xoni saroyida xizmat qiladi." },
+    { type: "mcq", topic: "Imlo", q: "Qaysi so‘z to‘g‘ri yozilgan?", opts: ["mas'uliyat", "masulyat", "mas'ulyat", "masuliyat"], ans: 0, exp: "'Mas'uliyat' so‘zi tutuq belgisi bilan shunday yoziladi." },
+    { type: "mcq", topic: "Morfologiya", q: "Buyruq maylidagi fe'lni toping.", opts: ["o‘qing", "o‘qidi", "o‘qimoqchi", "o‘qisa"], ans: 0, exp: "'O‘qing' — buyruq-istak maylidagi shakl." },
+    { type: "mcq", topic: "Leksika", q: "Ko‘p ma'noli so‘zni toping.", opts: ["ko‘z (odam ko‘zi, igna ko‘zi, buloq ko‘zi)", "kompyuter", "algoritm", "kvadrat"], ans: 0, exp: "'Ko‘z' so‘zi ko‘p ma'noli so‘zdir." },
+    { type: "text", topic: "Yozma savol", q: "«Navoiy» romanining muallifi familiyasini yozing:", ans: "Oybek", exp: "«Navoiy» romani muallifi — Muso Toshmuhammad o‘g‘li Oybek." },
+    { type: "mcq", topic: "Adabiyot", q: "«Mahbub ul-qulub» qanday janrda yozilgan?", opts: ["Nasriy pand-nasihat / axloqiy asar", "Drama", "Lirik she'r", "Tarixiy solnoma"], ans: 0, exp: "«Mahbub ul-qulub» nasriy axloqiy-ta'limiy asardir." },
+    { type: "mcq", topic: "Sintaksis", q: "Darak gap odatda qanday tinish belgisi bilan tugaydi?", opts: ["nuqta (.)", "so‘roq (?)", "undov (!)", "uch nuqta (...)"], ans: 0, exp: "Darak gap oxirida nuqta qo‘yiladi." },
+    { type: "mcq", topic: "Imlo", q: "Qaysi so‘z to‘g‘ri yozilgan?", opts: ["axborot", "ahborot", "axbarot", "ahbarot"], ans: 0, exp: "'Axborot' so‘zi 'x' harfi bilan yoziladi." },
+    { type: "mcq", topic: "Morfologiya", q: "Olmoshning qaysi turi ko‘rsatish ma'nosini bildiradi?", opts: ["shu, bu, o‘sha", "men, sen", "kim, nima", "har kim, hamma"], ans: 0, exp: "Shu, bu, o‘sha — ko‘rsatish olmoshlari." },
+    { type: "text", topic: "Yozma savol", q: "«Shohruh» pyesasining muallifi familiyasini yozing:", ans: "Shayxzoda", exp: "«Mirzo Ulug‘bek» va «Jaloliddin Manguberdi» asarlari muallifi — Maqsud Shayxzoda." }
+  ],
+  tarix: [
+    { type: "mcq", topic: "Amir Temur", q: "Amir Temur qachon tavallud topgan?", opts: ["1336-yil", "1370-yil", "1405-yil", "1320-yil"], ans: 0, exp: "Amir Temur 1336-yil 9-aprelda Kesh (Shahrisabz) yaqinidagi Xo‘ja Ilg‘or qishlog‘ida tug‘ilgan." },
+    { type: "mcq", topic: "Samarqand", q: "Amir Temur davlatining poytaxti qaysi shahar edi?", opts: ["Samarqand", "Buxoro", "Xiva", "Qo‘qon"], ans: 0, exp: "Samarqand Amir Temur saltanatining poytaxti bo‘lgan." },
+    { type: "mcq", topic: "Mustaqillik", q: "O‘zbekiston Respublikasi Davlat mustaqilligi qachon e'lon qilindi?", opts: ["1991-yil 31-avgust", "1991-yil 1-sentabr", "1992-yil 2-mart", "1990-yil 20-iyun"], ans: 0, exp: "Mustaqillik 1991-yil 31-avgustda e'lon qilindi (1-sentabr — Mustaqillik kuni)." },
+    { type: "mcq", topic: "Qadimgi davr", q: "Afrosiyob shaharchasi qaysi shahar hududida joylashgan?", opts: ["Samarqand", "Buxoro", "Termiz", "Urganch"], ans: 0, exp: "Afrosiyob — qadimgi Samarqand xarobalari." },
+    { type: "text", topic: "Yozma savol", q: "Amir Temur vafot etgan yilni yozing:", ans: "1405", exp: "Amir Temur 1405-yil 18-fevralda O‘tror shahrida vafot etgan." },
+    { type: "mcq", topic: "Buxoro xonligi", q: "Buxoro xonligida Ashtarxoniylar sulolasi qachon hukmronlik qilgan?", opts: ["1601–1753", "1500–1599", "1753–1920", "1370–1507"], ans: 0, exp: "Ashtarxoniylar (Joniylar) sulolasi Buxoroda 1601–1753-yillarda hukmronlik qilgan." },
+    { type: "mcq", topic: "Jaloliddin Manguberdi", q: "Jaloliddin Manguberdi mo‘g‘ullarga qarshi qaysi jangda mardonavor kurashgan?", opts: ["Parvon jangi (1221)", "Anqara jangi", "Qatvon jangi", "Irjar jangi"], ans: 0, exp: "1221-yildagi Parvon jangida Jaloliddin Manguberdi mo‘g‘ul qo‘shinini mag‘lub etgan." },
+    { type: "mcq", topic: "Jadidchilik", q: "«Padarkush» dramasining muallifi kim?", opts: ["Mahmudxo‘ja Behbudiy", "Abdulla Avloniy", "Fitrat", "Cho‘lpon"], ans: 0, exp: "«Padarkush» (1911) — o‘zbek dramachiligining ilk namunalaridan biri, muallifi Behbudiy." },
+    { type: "mcq", topic: "Qoraxoniylar", q: "Qoraxoniylar davlati qachon tashkil topgan?", opts: ["X asr oxiri", "VII asr", "XIII asr", "XVI asr"], ans: 0, exp: "Qoraxoniylar davlati X asr oxirida vujudga kelgan." },
+    { type: "text", topic: "Yozma savol", q: "O‘zbekiston Davlat bayrog‘i qaysi yili qabul qilingan?", ans: "1991", exp: "Davlat bayrog‘i 1991-yil 18-noyabrda qabul qilingan." },
+    { type: "mcq", topic: "Temuriylar", q: "Mirzo Ulug‘bekning mashhur asari qaysi?", opts: ["«Ziji jadidi Ko‘ragoniy»", "«Boburnoma»", "«Shajarayi turk»", "«Tarixi Rashidiy»"], ans: 0, exp: "«Ziji jadidi Ko‘ragoniy» — Ulug‘bekning astronomik jadvali." },
+    { type: "mcq", topic: "Mustaqillik", q: "O‘zbekiston Davlat madhiyasi qachon qabul qilingan?", opts: ["1992-yil 10-dekabr", "1991-yil 18-noyabr", "1992-yil 8-dekabr", "1993-yil 1-iyul"], ans: 0, exp: "Davlat madhiyasi 1992-yil 10-dekabrda tasdiqlangan." },
+    { type: "mcq", topic: "Kushon podsholigi", q: "Kushon podsholigining eng gullagan davri qaysi hukmdor davriga to‘g‘ri keladi?", opts: ["Kanishka", "Spitamen", "To‘maris", "Shiroq"], ans: 0, exp: "Kushon saltanati podsho Kanishka davrida ayniqsa yuksalgan." },
+    { type: "mcq", topic: "Xiva xonligi", q: "Xiva shahridagi Ichon-Qal'a qanday maqomga ega?", opts: ["YUNESKO Butunjahon merosi", "Faqat harbiy qal'a", "Dengiz porti", "Tog‘ kurorti"], ans: 0, exp: "Ichon-Qal'a 1990-yilda YUNESKO Butunjahon merosi ro‘yxatiga kiritilgan." },
+    { type: "text", topic: "Yozma savol", q: "O‘zbekiston Davlat gerbi qaysi yili qabul qilingan?", ans: "1992", exp: "Davlat gerbi 1992-yil 2-iyulda qabul qilingan." },
+    { type: "mcq", topic: "Amir Temur", q: "«Temur tuzuklari» asarida davlat boshqaruvi qanday asoslarga tayangan?", opts: ["Kengash, tadbirkorlik, adolat", "Faqat zo‘ravonlik", "Soliqlarni bekor qilish", "Savdoni taqiqlash"], ans: 0, exp: "«Temur tuzuklari»da davlatni boshqarishda kengash, qat'iyat va adolat muhim sanalgan." },
+    { type: "mcq", topic: "Qadimgi davr", q: "Massagetlar malikasi To‘maris kimga qarshi kurashgan?", opts: ["Kir II (Ahamoniylar)", "Iskandar Zulqarnayn", "Chingizxon", "Arab xalifaligi"], ans: 0, exp: "Miloddan avvalgi VI asrda To‘maris Ahamoniylar podshosi Kir II ga qarshi kurashgan." },
+    { type: "mcq", topic: "Buxoro amirligi", q: "Buxoro amirligida Mang‘itlar sulolasi qachon hokimiyatga kelgan?", opts: ["XVIII asr o‘rtalarida (1753)", "XV asrda", "IX asrda", "1920-yilda"], ans: 0, exp: "1753-yilda Muhammad Rahimbiy Mang‘itlar sulolasiga asos solgan." },
+    { type: "mcq", topic: "Yangi tarix", q: "Samarqand shahri YUNESKO Butunjahon merosi ro‘yxatiga qachon kiritilgan?", opts: ["2001-yil", "1985-yil", "2010-yil", "1995-yil"], ans: 0, exp: "Samarqand — madaniyatlar chorrahasi sifatida 2001-yilda ro‘yxatga kiritilgan." },
+    { type: "text", topic: "Yozma savol", q: "O‘zbekiston YUNESKOga qaysi yili a'zo bo‘lgan?", ans: "1993", exp: "O‘zbekiston 1993-yil 26-oktabrda YUNESKOga a'zo bo‘lgan." },
+    { type: "mcq", topic: "Xorazmshohlar", q: "Al-Xorazmiy qaysi fanlar rivojiga katta hissa qo‘shgan?", opts: ["Matematika, astronomiya, geografiya", "Faqat huquqshunoslik", "Faqat kulolchilik", "Faqat dengizchilik"], ans: 0, exp: "Muhammad al-Xorazmiy algebra fani asoschilaridan biri, astronomiya va geografiyada ham ulkan hissa qo‘shgan." },
+    { type: "mcq", topic: "Buyuk allomalar", q: "Abu Rayhon Beruniy qaysi sohada mashhur?", opts: ["Qomusiy olim (astronomiya, mineralogiya, tarix)", "Faqat me'morchilik", "Faqat musiqashunoslik", "Faqat harbiy taktika"], ans: 0, exp: "Beruniy yuzdan ortiq asar yozgan buyuk qomusiy olim." },
+    { type: "mcq", topic: "Tibbiyot", q: "«Tib qonunlari» asarining muallifi kim?", opts: ["Abu Ali ibn Sino", "Imom al-Buxoriy", "Al-Farg‘oniy", "Zamahshariy"], ans: 0, exp: "«Al-Qonun fit-tibb» («Tib qonunlari») Abu Ali ibn Sino asaridir." },
+    { type: "mcq", topic: "Hadis ilmi", q: "«Al-Jome' as-Sahih» muallifi kim?", opts: ["Imom al-Buxoriy", "Imom at-Termiziy", "Moturidiy", "Marg‘inoniy"], ans: 0, exp: "Eng ishonchli hadis to‘plami «Al-Jome' as-Sahih» Imom al-Buxoriyga tegishli." },
+    { type: "text", topic: "Yozma savol", q: "Samarqandda Registon maydonidagi uch madrasadan biri — SherDor madrasasi qurilishi boshlangan yil:", ans: "1619", exp: "Yalangto‘sh Bahodir 1619-yilda SherDor madrasasini qurdirishni boshlagan." },
+    { type: "mcq", topic: "Qo‘qon xonligi", q: "Nodirabegim qaysi xonlikda madaniyat homiysi va shoira bo‘lgan?", opts: ["Qo‘qon xonligi", "Xiva xonligi", "Buxoro amirligi", "Xorazm"], ans: 0, exp: "Mohlaroyim — Nodirabegim Qo‘qon adabiy muhitining yorqin vakili." },
+    { type: "mcq", topic: "Jadidchilik", q: "«Turkiy guliston yoxud axloq» asari muallifi kim?", opts: ["Abdulla Avloniy", "Cho‘lpon", "Fitrat", "Munavvarqori"], ans: 0, exp: "«Turkiy guliston yoxud axloq» (1913) Abdulla Avloniy qalamiga mansub." },
+    { type: "mcq", topic: "Qadimgi davr", q: "Spitamen kimga qarshi kurashgan?", opts: ["Iskandar Zulqarnayn", "Kir II", "Arab xalifaligi", "Amir Temur"], ans: 0, exp: "Spitamen miloddan avvalgi IV asrda So‘g‘d va Baqtriyada Iskandar Zulqarnayn qo‘shiniga qarshi kurashgan." },
+    { type: "mcq", topic: "Yangi O‘zbekiston", q: "Harakatlar strategiyasi qaysi yillarga mo‘ljallangan edi?", opts: ["2017–2021", "1991–1995", "2000–2005", "2010–2014"], ans: 0, exp: "2017–2021-yillarda O‘zbekistonni rivojlantirishning beshta ustuvor yo‘nalishi bo‘yicha Harakatlar strategiyasi amalga oshirildi." },
+    { type: "text", topic: "Yozma savol", q: "Toshkent shahrining 2200 yilligi qaysi yili nishonlangan?", ans: "2009", exp: "Toshkent shahrining 2200 yilligi 2009-yilda keng nishonlangan." },
+    { type: "mcq", topic: "Temuriylar", q: "Alisher Navoiy qachon tug‘ilgan?", opts: ["1441-yil", "1468-yil", "1501-yil", "1380-yil"], ans: 0, exp: "Alisher Navoiy 1441-yil 9-fevralda Hirotda tug‘ilgan." },
+    { type: "mcq", topic: "Xiva xonligi", q: "Xiva xonligida Muhammad Rahimxon II qanday taxallus bilan ijod qilgan?", opts: ["Feruz", "Komil", "Munis", "Ogahiy"], ans: 0, exp: "Muhammad Rahimxon II (1864–1910) 'Feruz' taxallusi bilan she'rlar yozgan va ilm-fanni qo‘llab-quvvatlagan." },
+    { type: "mcq", topic: "Islom sivilizatsiyasi", q: "Abu Mansur al-Moturidiy qaysi shaharda tug‘ilgan?", opts: ["Samarqand (Moturid)", "Buxoro", "Termiz", "Xiva"], ans: 0, exp: "Kalom ilmining buyuk namoyandasi Abu Mansur al-Moturidiy Samarqandda tug‘ilgan." },
+    { type: "mcq", topic: "Fiqh ilmi", q: "«Al-Hidoya» asarining muallifi kim?", opts: ["Burhoniddin al-Marg‘inoniy", "Al-Buxoriy", "Beruniy", "Farg‘oniy"], ans: 0, exp: "Islom huquqshunosligidagi mashhur «Al-Hidoya» asari Burhoniddin al-Marg‘inoniyga tegishli." },
+    { type: "text", topic: "Yozma savol", q: "Amir Temur tavalludining 660 yilligi qaysi yili nishonlangan?", ans: "1996", exp: "1996-yil Amir Temur yili deb e'lon qilinib, 660 yilligi nishonlangan." },
+    { type: "mcq", topic: "Qadimgi davr", q: "Xorazmda ilk davlatchilik tuzilmalari qachon shakllangan?", opts: ["Miloddan avvalgi I ming yillik o‘rtalarida", "XV asrda", "XVIII asrda", "XIX asrda"], ans: 0, exp: "Qadimgi Xorazmda davlatchilik miloddan avvalgi I ming yillik o‘rtalaridayoq shakllangan." },
+    { type: "mcq", topic: "Mustaqillik", q: "O‘zbekiston Respublikasi «Davlat tili haqida»gi Qonuni 1989-yil qaysi oyda qabul qilingan?", opts: ["Oktabr", "Avgust", "Dekabr", "Mart"], ans: 0, exp: "1989-yil 21-oktabrda qabul qilingan." },
+    { type: "mcq", topic: "Temuriylar", q: "Samarqanddagi Bibixonim jome masjidi kimning nomi bilan bog‘liq?", opts: ["Amir Temurning katta xotini Saroymulkxonim", "Ulug‘bek", "Shohrux", "Husayn Boyqaro"], ans: 0, exp: "Bibixonim (Saroymulkxonim) nomi bilan bog‘liq ulkan jome masjid." },
+    { type: "mcq", topic: "Tarixiy manba", q: "«Shajarayi turk» asarining muallifi kim?", opts: ["Abulg‘ozi Bahodirxon", "Bobur", "Navoiy", "Nizomiddin Shomiy"], ans: 0, exp: "«Shajarayi turk» Xiva xoni va tarixchi Abulg‘ozi Bahodirxon asaridir." },
+    { type: "text", topic: "Yozma savol", q: "Buxoro shahrining 2500 yilligi qaysi yili nishonlangan?", ans: "1997", exp: "Buxoro va Xiva shaharlarining 2500 yilligi 1997-yilda nishonlangan." },
+    { type: "mcq", topic: "Astronomiya", q: "Ahmad al-Farg‘oniy qaysi asari bilan mashhur?", opts: ["«Astronomiya asoslari»", "«Tib qonunlari»", "«Qutadg‘u bilig»", "«Xamsa»"], ans: 0, exp: "Al-Farg‘oniyning «Astronomiya asoslari» asari Yevropada ham keng o‘rganilgan." },
+    { type: "mcq", topic: "Jadidchilik", q: "«Sadoyi Turkiston» gazetasi qaysi davrda chop etilgan?", opts: ["XX asr boshlarida (jadidlar davrida)", "X asrda", "XIV asrda", "XVII asrda"], ans: 0, exp: "«Sadoyi Turkiston» XX asr boshidagi jadid matbuoti namunalaridan biri." },
+    { type: "mcq", topic: "Buxoro", q: "Minorai Kalon qaysi asrda qurilgan?", opts: ["XII asr (1127-yil)", "XV asr", "XVII asr", "XIX asr"], ans: 0, exp: "Minorai Kalon 1127-yilda Qoraxoniy hukmdor Arslonxon davrida bunyod etilgan." },
+    { type: "mcq", topic: "Mustaqillik", q: "O‘zbekiston MDHga qachon a'zo bo‘lgan?", opts: ["1991-yil dekabr", "1995-yil", "2000-yil", "1989-yil"], ans: 0, exp: "1991-yil dekabrda Mustaqil Davlatlar Hamdo‘stligiga a'zo bo‘lgan." },
+    { type: "text", topic: "Yozma savol", q: "Alisher Navoiy vafot etgan yilni yozing:", ans: "1501", exp: "Alisher Navoiy 1501-yil 3-yanvarda Hirotda vafot etgan." },
+    { type: "mcq", topic: "Qadimgi davr", q: "Zardushtiylik dinining muqaddas kitobi qaysi?", opts: ["Avesto", "Tripitaka", "Tora", "Veda"], ans: 0, exp: "Avesto — zardushtiylikning muqaddas kitobi." },
+    { type: "mcq", topic: "Temuriylar", q: "Hirotda adabiy va madaniy hayot rivojiga katta hissa qo‘shgan temuriy hukmdor kim?", opts: ["Husayn Boyqaro", "Jahongir Mirzo", "Umarshayx Mirzo", "Abusaid Mirzo"], ans: 0, exp: "Sulton Husayn Boyqaro davrida Hirot ilm-fan va san'at markaziga aylangan." },
+    { type: "mcq", topic: "Yangi tarix", q: "O‘zbekistonda lotin yozuviga asoslangan o‘zbek alifbosiga o‘tish to‘g‘risidagi qonun qachon qabul qilingan?", opts: ["1993-yil", "1991-yil", "1996-yil", "2001-yil"], ans: 0, exp: "1993-yil 2-sentabrda tegishli qonun qabul qilingan." },
+    { type: "mcq", topic: "Xiva", q: "Pahlavon Mahmud maqbarasi qayerda joylashgan?", opts: ["Xiva", "Samarqand", "Buxoro", "Qo‘qon"], ans: 0, exp: "Pahlavon Mahmud — Xivaning ulug‘ valiy va shoiri, maqbarasi Xivada." },
+    { type: "text", topic: "Yozma savol", q: "Zahiriddin Muhammad Bobur tavallud topgan yilni yozing:", ans: "1483", exp: "Bobur 1483-yil 14-fevralda Andijonda tug‘ilgan." },
+    { type: "mcq", topic: "Qadimgi davr", q: "Katta Xorazm davlati poytaxti qaysi shahar bo‘lgan?", opts: ["Kat (yoki Ko‘hna Urganch)", "Toshkent", "Farg‘ona", "Shahrisabz"], ans: 0, exp: "Qadimgi Xorazm markazlaridan biri Kat shahri bo‘lgan." },
+    { type: "mcq", topic: "Mustaqillik", q: "O‘zbekiston Respublikasi Oliy Majlisi qanday parlament?", opts: ["Ikki palatali (Qonunchilik palatasi va Senat)", "Bir palatali", "Uch palatali", "Faqat prezident kengashi"], ans: 0, exp: "Oliy Majlis Qonunchilik palatasi va Senatdan iborat ikki palatali parlamentdir." },
+    { type: "mcq", topic: "Tarixiy shaxs", q: "Mahmud Torobiy qo‘zg‘oloni qachon bo‘lgan?", opts: ["1238-yil", "1370-yil", "1420-yil", "1500-yil"], ans: 0, exp: "1238-yilda Buxoro yaqinidagi Torob qishlog‘ida mo‘g‘ul zulmiga qarshi qo‘zg‘olon ko‘tarilgan." },
+    { type: "mcq", topic: "Madaniyat", q: "Kamoliddin Behzod qaysi san'at turi bilan mashhur?", opts: ["Miniatyura rassomchiligi", "Kulolchilik", "Kandakorlik", "Zardo‘zlik"], ans: 0, exp: "Kamoliddin Behzod — Sharq miniatyura maktabining buyuk musavviri." },
+    { type: "text", topic: "Yozma savol", q: "Toshkentda «Xalqlar do‘stligi» saroyi joylashgan maydon/hudud nomi (bir so‘z):", ans: "Bunyodkor", exp: "Majmua Bunyodkor shohko‘chasida joylashgan." },
+    { type: "mcq", topic: "Qadimgi davr", q: "Buyuk Ipak yo‘li qaysi hududlarni bog‘lagan?", opts: ["Sharq va G‘arbni (Xitoydan O‘rta dengizgacha)", "Faqat Skandinaviyani", "Faqat Avstraliyani", "Faqat Antarktidani"], ans: 0, exp: "Buyuk Ipak yo‘li Sharq va G‘arb davlatlarini savdo va madaniy aloqalar orqali bog‘lagan." },
+    { type: "mcq", topic: "Temuriylar", q: "Shohrux Mirzo qaysi hududda hukmronlik qilgan?", opts: ["Xuroson (markazi Hirot)", "Faqat Misrda", "Faqat Vizantiyada", "Faqat Ispaniyada"], ans: 0, exp: "Amir Temurning o‘g‘li Shohrux Mirzo Xurosonda hukmronlik qilgan." },
+    { type: "mcq", topic: "Yangi tarix", q: "O‘zbekistonda «Kadrlar tayyorlash milliy dasturi» qachon qabul qilingan?", opts: ["1997-yil", "1991-yil", "2005-yil", "2015-yil"], ans: 0, exp: "1997-yil 29-avgustda qabul qilingan." },
+    { type: "mcq", topic: "Qadimgi davr", q: "Qadimgi Baqtriya hududi asosan qayerda joylashgan?", opts: ["Janubiy O‘zbekiston (Surxondaryo) va qo‘shni hududlar", "Xorazm vohasi", "Farg‘ona vodiysi", "Toshkent vohasi"], ans: 0, exp: "Qadimgi Baqtriya Janubiy O‘zbekiston va unga tutash hududlarni qamrab olgan." },
+    { type: "text", topic: "Yozma savol", q: "Zahiriddin Muhammad Bobur vafot etgan yilni yozing:", ans: "1530", exp: "Bobur 1530-yil 26-dekabrda Agrada vafot etgan." }
+  ],
+  ingliz: [
+    { type: "mcq", topic: "Present Simple", q: "She _____ to school every morning.", opts: ["go", "goes", "going", "gone"], ans: 1, exp: "Third person singular (She) in Present Simple takes '-es': goes." },
+    { type: "mcq", topic: "Past Simple", q: "They _____ the match yesterday.", opts: ["win", "won", "winning", "wins"], ans: 1, exp: "'Yesterday' indicates Past Simple: irregular verb 'win' -> 'won'." },
+    { type: "mcq", topic: "Vocabulary", q: "Choose the synonym for 'rapid':", opts: ["slow", "fast", "late", "weak"], ans: 1, exp: "'Rapid' means very fast or quick." },
+    { type: "mcq", topic: "Articles", q: "I saw _____ elephant at the zoo.", opts: ["a", "an", "the", "-"], ans: 1, exp: "'Elephant' starts with a vowel sound /e/, so we use 'an'." },
+    { type: "text", topic: "Open Cloze", q: "Complete: He is good ___ playing chess.", ans: "at", exp: "Collocation: 'good at' (biror ishga qobiliyatli/mohir)." },
+    { type: "mcq", topic: "Comparatives", q: "This task is _____ than the previous one.", opts: ["easy", "easier", "easiest", "more easy"], ans: 1, exp: "Comparative form of 'easy' is 'easier'." },
+    { type: "mcq", topic: "Present Continuous", q: "Listen! Someone _____ at the door.", opts: ["knocks", "is knocking", "knocked", "knock"], ans: 1, exp: "'Listen!' signals an action happening right now: is knocking." },
+    { type: "mcq", topic: "Prepositions", q: "The meeting starts _____ 9:00 AM.", opts: ["in", "on", "at", "by"], ans: 2, exp: "Specific clock times take 'at': at 9:00 AM." },
+    { type: "mcq", topic: "Modal Verbs", q: "_____ I borrow your pen for a moment?", opts: ["May", "Must", "Shouldn't", "Needn't"], ans: 0, exp: "'May I...' is polite permission." },
+    { type: "text", topic: "Open Cloze", q: "Complete: There isn't _____ milk left in the fridge.", ans: "any", exp: "In negative sentences with uncountable nouns, we use 'any'." },
+    { type: "mcq", topic: "Conditionals", q: "If it rains tomorrow, we _____ at home.", opts: ["stay", "will stay", "stayed", "would stay"], ans: 1, exp: "First Conditional: If + Present Simple, ... will + base verb." },
+    { type: "mcq", topic: "Vocabulary", q: "What is the opposite of 'ancient'?", opts: ["old", "modern", "historic", "past"], ans: 1, exp: "'Ancient' (qadimiy) opposite is 'modern' (zamonaviy)." },
+    { type: "mcq", topic: "Past Continuous", q: "While I _____, my brother was reading.", opts: ["cooked", "was cooking", "cook", "am cooking"], ans: 1, exp: "Ongoing past action with 'while': was cooking." },
+    { type: "mcq", topic: "Quantifiers", q: "How _____ students are in your class?", opts: ["much", "many", "long", "far"], ans: 1, exp: "'Students' is countable plural, so we ask 'How many'." },
+    { type: "text", topic: "Open Cloze", q: "Complete: She is afraid ___ spiders.", ans: "of", exp: "Adjective + preposition: 'afraid of'." },
+    { type: "mcq", topic: "Passive Voice", q: "English _____ in many countries.", opts: ["speaks", "is spoken", "spoke", "speaking"], ans: 1, exp: "Present Simple Passive: am/is/are + past participle (is spoken)." },
+    { type: "mcq", topic: "Superlatives", q: "Mount Everest is the _____ mountain in the world.", opts: ["high", "higher", "highest", "most high"], ans: 2, exp: "Superlative form of 'high' is 'the highest'." },
+    { type: "mcq", topic: "Pronouns", q: "This is _____ book, not yours.", opts: ["my", "mine", "me", "I"], ans: 0, exp: "Before a noun ('book'), use possessive determiner 'my'." },
+    { type: "mcq", topic: "Phrasal Verbs", q: "Please _____ the light before leaving.", opts: ["turn off", "turn on", "look up", "give up"], ans: 0, exp: "'Turn off' means switch off." },
+    { type: "text", topic: "Open Cloze", q: "Complete: We arrived _____ Tashkent in the evening.", ans: "in", exp: "Arrive in + city/country." },
+    { type: "mcq", topic: "Present Perfect", q: "I have _____ finished my homework.", opts: ["just", "ago", "last week", "yesterday"], ans: 0, exp: "'Just' is commonly used with Present Perfect." },
+    { type: "mcq", topic: "Vocabulary", q: "Synonym for 'achieve':", opts: ["accomplish", "lose", "fail", "forget"], ans: 0, exp: "'Achieve' and 'accomplish' both mean to successfully reach a goal." },
+    { type: "mcq", topic: "Question Tags", q: "You like coffee, _____?", opts: ["don't you", "do you", "aren't you", "isn't it"], ans: 0, exp: "Positive statement 'You like...' -> negative tag 'don't you?'." },
+    { type: "mcq", topic: "Prepositions", q: "My birthday is _____ July.", opts: ["in", "on", "at", "to"], ans: 0, exp: "Months take 'in': in July." },
+    { type: "text", topic: "Open Cloze", q: "Complete: Don't give ___! Keep trying.", ans: "up", exp: "'Give up' means to stop trying / quit." },
+    { type: "mcq", topic: "Gerund / Infinitive", q: "I enjoy _____ music in the evening.", opts: ["listening to", "listen to", "to listening", "listened"], ans: 0, exp: "'Enjoy' is followed by a gerund (-ing): listening to." },
+    { type: "mcq", topic: "Reported Speech", q: "He said he _____ tired.", opts: ["was", "is", "are", "be"], ans: 0, exp: "Backshift in reported speech: 'am' -> 'was'." },
+    { type: "mcq", topic: "Vocabulary", q: "Choose the word meaning 'very important':", opts: ["essential", "trivial", "rare", "empty"], ans: 0, exp: "'Essential' means absolutely necessary / very important." },
+    { type: "mcq", topic: "Conjunctions", q: "He was tired, _____ he kept working.", opts: ["but", "because", "so", "or"], ans: 0, exp: "'But' shows contrast." },
+    { type: "text", topic: "Open Cloze", q: "Complete: They have lived here _____ 2020.", ans: "since", exp: "'Since' is used with a starting point in time (2020)." },
+    { type: "mcq", topic: "Past Simple", q: "Did she _____ the letter?", opts: ["send", "sent", "sending", "sends"], ans: 0, exp: "After 'did', use the base form of the verb: send." },
+    { type: "mcq", topic: "Adverbs", q: "He drives very _____.", opts: ["carefully", "careful", "care", "careless"], ans: 0, exp: "Adverb modifying a verb ('drives') is 'carefully'." },
+    { type: "mcq", topic: "Vocabulary", q: "Opposite of 'expand':", opts: ["shrink", "grow", "increase", "spread"], ans: 0, exp: "'Expand' (kengaymoq) opposite is 'shrink' (qisqarmoq/kichraymoq)." },
+    { type: "mcq", topic: "Articles", q: "_____ sun rises in the east.", opts: ["The", "A", "An", "-"], ans: 0, exp: "Unique objects like 'the sun' take 'the'." },
+    { type: "text", topic: "Open Cloze", q: "Complete: Look ___ the blackboard, please.", ans: "at", exp: "'Look at' means direct your gaze toward something." },
+    { type: "mcq", topic: "Modal Verbs", q: "You _____ smoke in the hospital.", opts: ["mustn't", "can", "may", "might"], ans: 0, exp: "'Mustn't' expresses prohibition." },
+    { type: "mcq", topic: "Comparatives", q: "Winter is _____ than autumn.", opts: ["colder", "cold", "coldest", "more cold"], ans: 0, exp: "Comparative of 'cold' is 'colder'." },
+    { type: "mcq", topic: "Present Continuous", q: "We _____ for the bus right now.", opts: ["are waiting", "wait", "waited", "waits"], ans: 0, exp: "'Right now' indicates Present Continuous: are waiting." },
+    { type: "mcq", topic: "Vocabulary", q: "Synonym for 'begin':", opts: ["start", "finish", "end", "close"], ans: 0, exp: "'Begin' and 'start' are synonyms." },
+    { type: "text", topic: "Open Cloze", q: "Complete: She is married ___ a doctor.", ans: "to", exp: "Common collocation: 'married to'." },
+    { type: "mcq", topic: "Present Perfect", q: "Have you ever _____ to London?", opts: ["been", "go", "went", "going"], ans: 0, exp: "'Have you ever been to...' asks about life experience." },
+    { type: "mcq", topic: "Quantifiers", q: "We don't have _____ time left.", opts: ["much", "many", "few", "a few"], ans: 0, exp: "'Time' is uncountable, so 'much' is used in negative sentences." },
+    { type: "mcq", topic: "Passive Voice", q: "The window _____ yesterday.", opts: ["was broken", "is broken", "breaks", "breaking"], ans: 0, exp: "Past Simple Passive: was/were + V3 (was broken)." },
+    { type: "mcq", topic: "Prepositions", q: "The cat is sleeping _____ the table.", opts: ["under", "into", "onto", "through"], ans: 0, exp: "'Under' means below/beneath." },
+    { type: "text", topic: "Open Cloze", q: "Complete: Please fill ___ this form.", ans: "in", exp: "'Fill in / fill out' a form." },
+    { type: "mcq", topic: "Conditionals", q: "If I had more money, I _____ a new laptop.", opts: ["would buy", "will buy", "buy", "bought"], ans: 0, exp: "Second Conditional: If + Past Simple, ... would + verb." },
+    { type: "mcq", topic: "Vocabulary", q: "Opposite of 'success':", opts: ["failure", "victory", "progress", "achievement"], ans: 0, exp: "'Success' (muvaffaqiyat) opposite is 'failure' (muvaffaqiyatsizlik)." },
+    { type: "mcq", topic: "Pronouns", q: "They built the house _____.", opts: ["themselves", "himself", "ourselves", "itself"], ans: 0, exp: "Reflexive pronoun for 'they' is 'themselves'." },
+    { type: "mcq", topic: "Conjunctions", q: "I stayed home _____ it was raining.", opts: ["because", "so", "although", "unless"], ans: 0, exp: "'Because' gives the reason." },
+    { type: "text", topic: "Open Cloze", q: "Complete: He is looking forward ___ his holiday.", ans: "to", exp: "'Look forward to + noun/gerund'." },
+    { type: "mcq", topic: "Superlatives", q: "February is usually the _____ month of the year.", opts: ["shortest", "shorter", "short", "most short"], ans: 0, exp: "Superlative of 'short' is 'the shortest'." },
+    { type: "mcq", topic: "Vocabulary", q: "Synonym for 'huge':", opts: ["enormous", "tiny", "narrow", "short"], ans: 0, exp: "'Huge' and 'enormous' mean very big." },
+    { type: "mcq", topic: "Question Tags", q: "It isn't cold today, _____?", opts: ["is it", "isn't it", "does it", "was it"], ans: 0, exp: "Negative statement 'It isn't...' -> positive tag 'is it?'." },
+    { type: "mcq", topic: "Past Simple", q: "Where _____ you go last weekend?", opts: ["did", "do", "were", "are"], ans: 0, exp: "Past Simple question with action verb 'go' uses 'did'." },
+    { type: "text", topic: "Open Cloze", q: "Complete: Can you turn ___ the volume? It's too loud.", ans: "down", exp: "'Turn down' means lower the volume." },
+    { type: "mcq", topic: "Gerund / Infinitive", q: "He decided _____ abroad for studies.", opts: ["to go", "going", "go", "gone"], ans: 0, exp: "'Decide' is followed by 'to + infinitive': to go." },
+    { type: "mcq", topic: "Prepositions", q: "We have English classes _____ Mondays and Wednesdays.", opts: ["on", "in", "at", "since"], ans: 0, exp: "Days of the week take 'on': on Mondays." },
+    { type: "mcq", topic: "Vocabulary", q: "Opposite of 'polite':", opts: ["rude", "kind", "friendly", "helpful"], ans: 0, exp: "'Polite' (odobli) opposite is 'rude' (qo‘pol)." },
+    { type: "mcq", topic: "Modal Verbs", q: "She _____ speak three languages fluently.", opts: ["can", "mustn't", "needn't", "oughtn't"], ans: 0, exp: "'Can' expresses ability." },
+    { type: "text", topic: "Open Cloze", q: "Complete: I have known her ___ ten years.", ans: "for", exp: "'For' is used with a duration of time (ten years)." },
+    { type: "mcq", topic: "Present Simple", q: "Water _____ at 100 degrees Celsius.", opts: ["boils", "boil", "boiling", "boiled"], ans: 0, exp: "General scientific fact uses Present Simple: boils." },
+    { type: "mcq", topic: "Comparatives", q: "This bag is _____ than that one.", opts: ["heavier", "heavy", "heaviest", "more heavy"], ans: 0, exp: "'Heavy' -> 'heavier'." },
+    { type: "mcq", topic: "Vocabulary", q: "Synonym for 'difficult':", opts: ["hard", "easy", "simple", "light"], ans: 0, exp: "'Difficult' and 'hard' are synonyms." },
+    { type: "mcq", topic: "Passive Voice", q: "The letters _____ every morning.", opts: ["are delivered", "is delivered", "deliver", "delivering"], ans: 0, exp: "Plural subject 'letters' + Present Simple Passive: are delivered." },
+    { type: "text", topic: "Open Cloze", q: "Complete: Wake ___! We are late.", ans: "up", exp: "'Wake up' means stop sleeping." },
+    { type: "mcq", topic: "Articles", q: "He wants to become _____ engineer.", opts: ["an", "a", "the", "-"], ans: 0, exp: "'Engineer' starts with a vowel sound /e/, so 'an'." },
+    { type: "mcq", topic: "Adverbs", q: "She speaks English very _____.", opts: ["well", "good", "best", "better"], ans: 0, exp: "Adverb form of 'good' is 'well'." },
+    { type: "mcq", topic: "Vocabulary", q: "Opposite of 'expensive':", opts: ["cheap", "costly", "valuable", "rich"], ans: 0, exp: "'Expensive' (qimmat) opposite is 'cheap' (arzon)." },
+    { type: "mcq", topic: "Conjunctions", q: "We can go by bus _____ by train.", opts: ["or", "but", "because", "although"], ans: 0, exp: "'Or' presents a choice/alternative." },
+    { type: "text", topic: "Open Cloze", q: "Complete: Be careful ___ the wet floor.", ans: "of", exp: "'Careful of / with'." }
+  ]
+};
+
+function make100(key) {
+  const base = templates[key] || [];
+  const extra = uniqueBank[key] || [];
+  const combined = [...base, ...extra];
+  const out = [];
+
+  for (let i = 0; i < 100; i++) {
+    if (i < combined.length) {
+      out.push({ ...combined[i] });
+    } else {
+      const ref = combined[i % combined.length];
+      out.push({
+        ...ref,
+        q: `${ref.q} (Qo‘shimcha mashq №${i + 1})`
+      });
+    }
+  }
+  return out;
+}
+
+const DB = {
+  matematika: { name: "Matematika", list: make100("matematika") },
+  onatili: { name: "Ona tili va adabiyot", list: make100("onatili") },
+  tarix: { name: "O‘zbekiston tarixi", list: make100("tarix") },
+  ingliz: { name: "Ingliz tili", list: make100("ingliz") }
+};
+
+let subj = null, page = 0, answers = [], completedBlocks = [], timer = null, sec = 7200;
+
+function openTabById(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  if (el) {
+    el.classList.add('active');
+  } else {
+    const map = { 'sec-home': 'nav-home', 'sec-test': 'nav-test', 'sec-bot': 'nav-bot', 'sec-link': 'nav-link', 'sec-stats': 'nav-stats' };
+    if (map[id]) document.getElementById(map[id]).classList.add('active');
+  }
+
+  if (id === 'sec-link') initLinkSection();
+  if (id === 'sec-stats') showHistory();
+}
+
+function goToSubjectsFromHome() {
+  document.getElementById('quiz-box').style.display = 'none';
+  document.getElementById('block-result-box').style.display = 'none';
+  document.getElementById('result-box').style.display = 'none';
+  document.getElementById('subject-list').style.display = 'block';
+  openTabById('sec-test');
+}
+
+function updateLiveProgress() {
+  if (!subj) return;
+  let answeredCount = 0;
+  answers.forEach(a => {
+    if (a !== null && String(a).trim() !== '') answeredCount++;
+  });
+  document.getElementById('prog-fill').style.width = answeredCount + '%';
+  document.getElementById('header-progress').innerText = `${answeredCount}% belgilandi`;
+}
+
+function startQuiz(key) {
+  subj = DB[key];
+  page = 0;
+  answers = new Array(100).fill(null);
+  completedBlocks = new Array(10).fill(false);
+  sec = 7200;
+
+  document.getElementById('subject-list').style.display = 'none';
+  document.getElementById('block-result-box').style.display = 'none';
+  document.getElementById('result-box').style.display = 'none';
+  document.getElementById('quiz-box').style.display = 'block';
+  document.getElementById('q-subj').innerText = subj.name;
+  updateLiveProgress();
+
+  clearInterval(timer);
+  timer = setInterval(() => {
+    sec--;
+    let m = Math.floor(sec / 60), s = sec % 60;
+    document.getElementById('timer').innerText = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if (sec <= 0) finishQuiz();
+  }, 1000);
+
+  renderBlock();
+}
+
+function renderBlock() {
+  const start = page * 10, end = start + 10;
+  document.getElementById('q-range').innerText = `${start + 1}–${end}-savollar (${page + 1}-blok / 10)`;
+
+  const strip = document.getElementById('block-strip');
+  strip.innerHTML = '';
+  for (let b = 0; b < 10; b++) {
+    const pill = document.createElement('button');
+    pill.className = 'block-pill' + (b === page ? ' active' : '') + (completedBlocks[b] ? ' done' : '');
+    pill.innerText = `${b * 10 + 1}-${(b + 1) * 10}`;
+    pill.onclick = () => { page = b; renderBlock(); window.scrollTo(0,0); };
+    strip.appendChild(pill);
+  }
+
+  const box = document.getElementById('questions-container');
+  box.innerHTML = '';
+
+  for (let i = start; i < end; i++) {
+    const item = subj.list[i];
+    const div = document.createElement('div');
+    div.className = 'q-card';
+
+    let bodyHTML = '';
+    if (item.type === 'mcq') {
+      item.opts.forEach((o, idx) => {
+        const sel = answers[i] === idx ? 'selected' : '';
+        bodyHTML += `<button class="opt-btn ${sel}" onclick="pickMCQ(${i}, ${idx}, this)">${String.fromCharCode(65+idx)}) ${o}</button>`;
+      });
+    } else {
+      const val = answers[i] || '';
+      bodyHTML = `<input type="text" class="text-answer" placeholder="Javobingizni yozing..." value="${val}" oninput="answers[${i}] = this.value; updateLiveProgress();">`;
+    }
+
+    div.innerHTML = `
+      <div class="q-tag">${item.topic} • ${item.type === 'text' ? 'Yozma javob' : 'Test'}</div>
+      <div class="q-title">${i + 1}. ${item.q}</div>
+      ${bodyHTML}
+    `;
+    box.appendChild(div);
+  }
+
+  document.getElementById('btn-prev').style.display = page === 0 ? 'none' : 'block';
+  document.getElementById('btn-next').style.display = page === 9 ? 'none' : 'block';
+  document.getElementById('btn-block-result').innerText = `📊 ${start + 1}–${end}-savollar natijasini (%) ko‘rish`;
+}
+
+function pickMCQ(qIdx, optIdx, btn) {
+  answers[qIdx] = optIdx;
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.opt-btn').forEach((b, idx) => b.classList.toggle('selected', idx === optIdx));
+  updateLiveProgress();
+}
+
+function checkSingleQuestion(i) {
+  const item = subj.list[i];
+  if (item.type === 'mcq') {
+    return {
+      isRight: answers[i] === item.ans,
+      userText: answers[i] !== null ? item.opts[answers[i]] : 'Belgilanmagan',
+      rightText: item.opts[item.ans]
+    };
+  } else {
+    const u = (answers[i] || '').trim().toLowerCase().replace(/ʻ|’|`/g, "'");
+    const r = item.ans.trim().toLowerCase().replace(/ʻ|’|`/g, "'");
+    return {
+      isRight: u === r,
+      userText: u ? answers[i] : 'Yozilmagan',
+      rightText: item.ans
+    };
+  }
+}
+
+function showBlockResult() {
+  completedBlocks[page] = true;
+  const start = page * 10, end = start + 10;
+  let rightInBlock = 0;
+
+  const rev = document.getElementById('br-review');
+  rev.innerHTML = '';
+
+  for (let i = start; i < end; i++) {
+    const item = subj.list[i];
+    const res = checkSingleQuestion(i);
+    if (res.isRight) rightInBlock++;
+
+    rev.innerHTML += `
+      <div class="rev-item ${res.isRight ? 'ok' : ''}">
+        <b>${i + 1}. ${item.q}</b><br>
+        <span style="color:${res.isRight ? 'var(--accent)' : 'var(--danger)'};">Siz: ${res.userText}</span>
+        ${!res.isRight ? ` | <span style="color:var(--accent);">To‘g‘ri: ${res.rightText}</span>` : ''}<br>
+        <small style="color:var(--muted);">💡 ${item.exp}</small>
+      </div>
+    `;
+  }
+
+  let totalRightSoFar = 0;
+  for (let k = 0; k < 100; k++) {
+    if (checkSingleQuestion(k).isRight) totalRightSoFar++;
+  }
+
+  const blockPercent = rightInBlock * 10;
+
+  document.getElementById('quiz-box').style.display = 'none';
+  document.getElementById('block-result-box').style.display = 'block';
+  window.scrollTo(0, 0);
+
+  document.getElementById('br-title').innerText = `${page + 1}-BLOK NATIJASI (${start + 1}–${end}-SAVOLLAR)`;
+  document.getElementById('br-percent').innerText = `${blockPercent}%`;
+  document.getElementById('br-count').innerText = `${rightInBlock} / 10 to‘g‘ri`;
+  document.getElementById('br-block-pct').innerText = `${blockPercent}% (${rightInBlock}/10)`;
+  document.getElementById('br-total-pct').innerText = `${totalRightSoFar}% (${totalRightSoFar}/100)`;
+  document.getElementById('br-comment').innerText = `Siz ushbu 10 ta savolning ${blockPercent}% qismini to‘g‘ri yechdingiz!`;
+
+  const nextBtn = document.getElementById('br-next-btn');
+  if (page === 9) {
+    nextBtn.style.display = 'none';
+  } else {
+    nextBtn.style.display = 'block';
+    nextBtn.innerText = `Keyingi 10 ta savolga o‘tish (${end + 1}–${end + 10}) ➡️`;
+  }
+}
+
+function backToCurrentBlock() {
+  document.getElementById('block-result-box').style.display = 'none';
+  document.getElementById('quiz-box').style.display = 'block';
+  renderBlock();
+}
+
+function continueAfterBlock() {
+  if (page < 9) {
+    page++;
+    document.getElementById('block-result-box').style.display = 'none';
+    document.getElementById('quiz-box').style.display = 'block';
+    renderBlock();
+    window.scrollTo(0, 0);
+  }
+}
+
+function changePage(dir) {
+  page = Math.max(0, Math.min(9, page + dir));
+  renderBlock();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function finishQuiz() {
+  clearInterval(timer);
+  document.getElementById('quiz-box').style.display = 'none';
+  document.getElementById('block-result-box').style.display = 'none';
+  document.getElementById('result-box').style.display = 'block';
+  window.scrollTo(0, 0);
+
+  let ok = 0;
+  const rev = document.getElementById('review-list');
+  rev.innerHTML = '';
+
+  subj.list.forEach((item, i) => {
+    const res = checkSingleQuestion(i);
+    if (res.isRight) ok++;
+    else {
+      rev.innerHTML += `
+        <div class="rev-item">
+          <b>${i + 1}. ${item.q}</b><br>
+          <span style="color:var(--danger);">Siz: ${res.userText}</span> | <span style="color:var(--accent);">To‘g‘ri: ${res.rightText}</span><br>
+          <small style="color:var(--muted);">💡 ${item.exp}</small>
+        </div>
+      `;
+    }
+  });
+
+  if (!rev.innerHTML) rev.innerHTML = '<p style="color:var(--accent);">Barcha 100 ta savol to‘g‘ri!</p>';
+
+  const score = ((ok / 100) * 75).toFixed(1);
+  let grade = 'Sertifikat yo‘q';
+  if (score >= 70) grade = 'A+';
+  else if (score >= 65) grade = 'A';
+  else if (score >= 60) grade = 'B+';
+  else if (score >= 55) grade = 'B';
+  else if (score >= 50) grade = 'C+';
+  else if (score >= 46) grade = 'C';
+
+  document.getElementById('res-grade').innerText = grade;
+  document.getElementById('res-score').innerText = `${ok}% to‘g‘ri (${ok}/100) • ${score} / 75 ball`;
+  document.getElementById('res-msg').innerText = ok >= 65 ? "A’lo natija!" : "Xatolar ustida ishlang!";
+
+  const hist = JSON.parse(localStorage.getItem('ms_mob_hist') || '[]');
+  hist.unshift({ name: subj.name, score, grade, pct: ok, date: new Date().toLocaleDateString() });
+  localStorage.setItem('ms_mob_hist', JSON.stringify(hist));
+}
+
+function backToSubjects() {
+  document.getElementById('result-box').style.display = 'none';
+  document.getElementById('subject-list').style.display = 'block';
+  document.getElementById('header-progress').innerText = 'Tayyor';
+}
+
+function showHistory() {
+  const hist = JSON.parse(localStorage.getItem('ms_mob_hist') || '[]');
+  const el = document.getElementById('history-list');
+  el.innerHTML = hist.length ? hist.map(h => `
+    <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border);">
+      <div><b>${h.name}</b><div style="font-size:12px; color:var(--muted);">${h.date} • ${h.pct || 0}%</div></div>
+      <div style="text-align:right;"><b style="color:var(--accent);">${h.grade}</b><div style="font-size:12px;">${h.score} ball</div></div>
+    </div>
+  `).join('') : '<p style="color:var(--muted); font-size:13px;">Hali test ishlanmagan.</p>';
+}
+
+function clearHistory() {
+  localStorage.removeItem('ms_mob_hist');
+  showHistory();
+}
+
+// LINK BO'LIMI FUNKSIYALARI
+function initLinkSection() {
+  const cur = window.location.href;
+  document.getElementById('current-link-input').value = cur;
+  const saved = localStorage.getItem('ms_custom_link') || '';
+  document.getElementById('custom-link-input').value = saved || cur;
+  document.getElementById('link-status').innerText = '';
+}
+
+function saveCustomLink() {
+  const val = document.getElementById('custom-link-input').value.trim();
+  if (!val) {
+    document.getElementById('link-status').innerText = "Havola bo‘sh bo‘lmasligi kerak.";
+    return;
+  }
+  localStorage.setItem('ms_custom_link', val);
+  document.getElementById('link-status').innerText = "✅ Havola saqlandi!";
+}
+
+function copyActiveLink() {
+  const val = document.getElementById('custom-link-input').value.trim() || window.location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).then(() => {
+      document.getElementById('link-status').innerText = "📋 Havola nusxalandi!";
+    }).catch(() => fallbackCopy(val));
+  } else {
+    fallbackCopy(val);
+  }
+}
+
+function fallbackCopy(val) {
+  const inp = document.getElementById('custom-link-input');
+  inp.select();
+  document.execCommand('copy');
+  document.getElementById('link-status').innerText = "📋 Havola nusxalandi: " + val;
+}
+
+function openActiveLink() {
+  const val = document.getElementById('custom-link-input').value.trim() || window.location.href;
+  window.open(val, '_blank');
+}
+
+// AQLLI USTOZ BOT
+function quickAsk(q) {
+  document.getElementById('bot-in').value = q;
+  sendMsg();
+}
+
+function formatBotQuestionAnswer(subjName, num, item) {
+  const rightAnswer = item.type === 'mcq'
+    ? `${String.fromCharCode(65 + item.ans)}) ${item.opts[item.ans]}`
+    : item.ans;
+  return `📚 <b>${subjName} — ${num}-savol:</b><br>${item.q}<br><br>✅ <b>To‘g‘ri javob:</b> <span style="color:var(--accent);">${rightAnswer}</span><br>💡 <b>Izoh:</b> ${item.exp}`;
+}
+
+function findAnswerInDatabase(rawQuery) {
+  const qNorm = rawQuery.toLowerCase().replace(/ʻ|’|`/g, "'").trim();
+
+  const subjMap = [
+    { key: 'matematika', aliases: ['matematika', 'matem', 'algebra', 'geometriya'] },
+    { key: 'onatili', aliases: ['ona tili', 'onatili', 'adabiyot'] },
+    { key: 'tarix', aliases: ['tarix', 'ozbekiston tarixi'] },
+    { key: 'ingliz', aliases: ['ingliz', 'english', 'cefr'] }
+  ];
+
+  const numMatch = qNorm.match(/\b(\d{1,3})\b/);
+  if (numMatch) {
+    const qNum = parseInt(numMatch[1], 10);
+    if (qNum >= 1 && qNum <= 100) {
+      for (const s of subjMap) {
+        if (s.aliases.some(a => qNorm.includes(a))) {
+          const item = DB[s.key].list[qNum - 1];
+          return formatBotQuestionAnswer(DB[s.key].name, qNum, item);
+        }
+      }
+      if (subj) {
+        const item = subj.list[qNum - 1];
+        return formatBotQuestionAnswer(subj.name, qNum, item);
+      }
+    }
+  }
+
+  const cleanTokens = qNorm
+    .replace(/\[.*?\]/g, '')
+    .replace(/[.,?!:;()"]/g, ' ')
+    .split(/\s+/)
+    .filter(w => w.length >= 2 && !['ning', 'uchun', 'bilan', 'qaysi', 'nima', 'toping', 'javobi', 'javob', 'savol', 'bo‘lsa', 'bolsa'].includes(w));
+
+  let bestMatch = null;
+  let bestScore = 0;
+
+  for (const key of Object.keys(DB)) {
+    const subjectObj = DB[key];
+    for (let i = 0; i < subjectObj.list.length; i++) {
+      const item = subjectObj.list[i];
+      const hay = (item.q + ' ' + item.topic + ' ' + (item.opts ? item.opts.join(' ') : item.ans)).toLowerCase().replace(/ʻ|’|`/g, "'");
+
+      const strippedQ = item.q.replace(/^\[\d+-variant\]\s*/i, '').toLowerCase().replace(/ʻ|’|`/g, "'");
+      if (qNorm.length >= 8 && (strippedQ.includes(qNorm) || qNorm.includes(strippedQ))) {
+        return formatBotQuestionAnswer(subjectObj.name, i + 1, item);
+      }
+
+      let score = 0;
+      for (const tok of cleanTokens) {
+        if (hay.includes(tok)) score += tok.length;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestMatch = { subjName: subjectObj.name, num: i + 1, item };
+      }
+    }
+  }
+
+  if (bestMatch && bestScore >= 4) {
+    return formatBotQuestionAnswer(bestMatch.subjName, bestMatch.num, bestMatch.item);
+  }
+
+  if (qNorm.includes('daraja') || qNorm.includes('ball') || qNorm.includes('imtiyoz')) {
+    return "🏆 <b>Milliy Sertifikat darajalari va ballari:</b><br>• <b>A+ (70+ ball)</b> va <b>A (65–69.9 ball)</b> — OTMga kirish imtihonida ushbu fandan maksimal ball beriladi.<br>• <b>B+ (60–64.9)</b>, <b>B (55–59.9)</b>, <b>C+ (50–54.9)</b>, <b>C (46–49.9)</b> — olingan ballga mos ravishda proportsional ball hisoblanadi.";
+  }
+  if (qNorm.includes('rash')) {
+    return "📈 <b>Rash modeli</b> — test savollarining qiyinlik darajasiga qarab ball hisoblash tizimi.";
+  }
+  if (qNorm.includes('vaqt')) {
+    return "⏱️ <b>Vaqt taqsimoti:</b> 100 ta savol uchun 120 daqiqa — har bir 10 talik blokka 12 daqiqadan ajrating.";
+  }
+  if (qNorm.includes('reja') || qNorm.includes('tayyorlan')) {
+    return "📅 <b>Samarali tayyorlov rejasi:</b> Har kuni kamida 2–3 ta 10 talik blok (20–30 savol) ishlang va xatolarni tahlil qiling.";
+  }
+
+  return "Savol matnini yozing yoki <b>\"Matematika 12\"</b>, <b>\"Ona tili 15\"</b>, <b>\"Tarix 11\"</b>, <b>\"Ingliz tili 14\"</b> deb so‘rang — to‘g‘ri javob va yechimini chiqarib beraman!";
+}
+
+function sendMsg() {
+  const inp = document.getElementById('bot-in');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const box = document.getElementById('chat-box');
+  box.innerHTML += `<div class="msg user">${txt}</div>`;
+  inp.value = '';
+
+  const ans = findAnswerInDatabase(txt);
+
+  setTimeout(() => {
+    box.innerHTML += `<div class="msg bot">${ans}</div>`;
+    box.scrollTop = box.scrollHeight;
+  }, 180);
+}
+</script>
+</body>
+</html>
